@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Sampah & Kebun Digital — Peta Konsep & Simulasi Interaktif</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        /* Smooth fade-in animation for tab switching */
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- HEADER RINGKAS -->
+    <header class="bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-3.5">
+                <div class="p-2.5 bg-white/15 backdrop-blur rounded-xl border border-white/20 shrink-0">
+                    <i data-lucide="recycle" class="w-7 h-7 text-emerald-200"></i>
+                </div>
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-200 mb-0.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+                        Final Project PWL Laravel 12 • Ekonomi Sirkular
+                    </span>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
+                        Bank Sampah &amp; Kebun Digital: Peta Konsep &amp; Simulasi Interaktif
+                    </h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-medium bg-emerald-900/40 border border-emerald-500/30 rounded-xl px-3.5 py-2 self-start sm:self-auto">
+                <i data-lucide="info" class="w-4 h-4 text-emerald-300 shrink-0"></i>
+                <span>Klik tiap tab di bawah untuk memahami alur dari nol</span>
+            </div>
+        </div>
+
+        <!-- NAVIGASI TAB -->
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <nav class="flex gap-1.5 sm:gap-2 overflow-x-auto pb-0 -mb-px" aria-label="Tabs">
+                <button onclick="switchTab('alur')" id="tab-btn-alur"
+                    class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-3 text-sm font-semibold rounded-t-xl transition-all whitespace-nowrap bg-slate-50 text-emerald-800 shadow-sm">
+                    <i data-lucide="git-merge" class="w-4 h-4"></i>
+                    <span>1. Alur Ekonomi Sirkular (Visual)</span>
+                </button>
+                <button onclick="switchTab('simulasi')" id="tab-btn-simulasi"
+                    class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-3 text-sm font-semibold rounded-t-xl transition-all whitespace-nowrap text-emerald-100 hover:bg-white/10">
+                    <i data-lucide="play-circle" class="w-4 h-4"></i>
+                    <span>2. Simulasi Live (Coba Sendiri!)</span>
+                </button>
+                <button onclick="switchTab('database')" id="tab-btn-database"
+                    class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-3 text-sm font-semibold rounded-t-xl transition-all whitespace-nowrap text-emerald-100 hover:bg-white/10">
+                    <i data-lucide="database" class="w-4 h-4"></i>
+                    <span>3. Peta Database (5 Tabel Laravel)</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: ALUR EKONOMI SIRKULAR (VISUAL)                     -->
+        <!-- ========================================================= -->
+        <section id="tab-alur" class="fade-in space-y-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Diagram Alur Hulu-ke-Hilir</h2>
+                        <p class="text-sm text-slate-500">Klik salah satu dari 5 tahap di bawah untuk melihat penjelasan detailnya.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-full self-start">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        Siklus Berputar (Zero Waste)
+                    </span>
+                </div>
+
+                <!-- 5 Step Flow Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-3 items-stretch relative" id="flow-steps-container">
+                    <!-- Diisi lewat JS -->
+                </div>
+            </div>
+
+            <!-- Kartu Penjelasan Detail Tahap yang Dipilih -->
+            <div id="flow-detail-card" class="bg-white rounded-2xl border-2 border-emerald-200 shadow-sm overflow-hidden transition-all">
+                <!-- Diisi lewat JS -->
+            </div>
+
+            <!-- Ringkasan Cepat untuk Presentasi -->
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div class="p-3 bg-emerald-500/20 rounded-xl border border-emerald-400/30 shrink-0">
+                    <i data-lucide="lightbulb" class="w-6 h-6 text-emerald-300"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-emerald-300 text-sm uppercase tracking-wide mb-1">Kalimat Andalan Saat Ditanya Dosen</h3>
+                    <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                        &ldquo;Kami tidak hanya membuat web katalog tanaman biasa, melainkan sistem <strong class="text-white">ekonomi sirkular hulu-ke-hilir</strong>. Sampah organik dari user tercatat masuk lewat upload foto, diverifikasi menjadi poin, diolah menjadi <strong class="text-emerald-300">kompos</strong>, lalu kembali lagi ke user dalam bentuk pupuk, bibit, atau sayur segar.&rdquo;
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: SIMULASI LIVE (COBA SENDIRI!)                      -->
+        <!-- ========================================================= -->
+        <section id="tab-simulasi" class="hidden fade-in space-y-6">
+
+            <!-- Bar Indikator Saldo Real-time + Toggle Peran -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+                <!-- Toggle Peran -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Ganti Peran:</span>
+                    <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 self-start">
+                        <button onclick="switchRole('user')" id="role-btn-user"
+                            class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-emerald-600 text-white shadow-sm">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                            Peran: User
+                        </button>
+                        <button onclick="switchRole('admin')" id="role-btn-admin"
+                            class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            Peran: Admin
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Indikator Saldo -->
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2 text-center">
+                        <p class="text-[11px] font-semibold text-amber-700 uppercase tracking-wide">Poin User</p>
+                        <p class="text-lg sm:text-xl font-extrabold text-amber-900" id="stat-poin">20</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2 text-center">
+                        <p class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wide">Sampah Siap Olah</p>
+                        <p class="text-lg sm:text-xl font-extrabold text-emerald-900"><span id="stat-sampah">5</span> <span class="text-xs font-semibold">kg</span></p>
+                    </div>
+                    <div class="bg-teal-50 border border-teal-200 rounded-xl px-3.5 py-2 text-center">
+                        <p class="text-[11px] font-semibold text-teal-700 uppercase tracking-wide">Stok Kompos</p>
+                        <p class="text-lg sm:text-xl font-extrabold text-teal-900"><span id="stat-kompos">2</span> <span class="text-xs font-semibold">kg</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toast / Feedback Banner -->
+            <div id="sim-toast" class="hidden rounded-xl px-4 py-3 text-sm font-medium flex items-center justify-between gap-3 border shadow-sm">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0" id="sim-toast-icon"></i>
+                    <span id="sim-toast-text"></span>
+                </div>
+                <button onclick="hideToast()" class="text-xs underline opacity-75 hover:opacity-100">Tutup</button>
+            </div>
+
+            <!-- MODE USER -->
+            <div id="view-user" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- a) Form Setor Limbah -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="p-2 bg-emerald-100 text-emerald-700 rounded-lg">
+                            <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900">Form Setor Limbah Organik</h3>
+                            <p class="text-xs text-slate-500">Simulasi upload foto &amp; ajukan setoran ke Admin</p>
+                        </div>
+                    </div>
+
+                    <form id="form-setor" onsubmit="handleSetorSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Jenis Sampah Organik</label>
+                            <select id="input-jenis" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-slate-50">
+                                <option value="Sisa Makanan / Sayuran">Sisa Makanan / Sayuran</option>
+                                <option value="Daun Kering & Ranting">Daun Kering &amp; Ranting</option>
+                                <option value="Kulit Buah & Ampas Kopi">Kulit Buah &amp; Ampas Kopi</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Perkiraan Berat (kg)</label>
+                                <input type="number" id="input-berat" min="1" max="50" value="4" required
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-slate-50">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Drop Point</label>
+                                <select id="input-lokasi" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-slate-50">
+                                    <option value="Pos RW 03">Pos RW 03</option>
+                                    <option value="Bank Sampah Kampus">Bank Sampah Kampus</option>
+                                    <option value="Minta Jemput">Minta Jemput</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Foto Bukti Limbah (Simulasi File Upload)</label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 hover:border-emerald-400 cursor-pointer transition-colors">
+                                <i data-lucide="image" class="w-5 h-5 text-slate-400 shrink-0"></i>
+                                <span id="file-label" class="text-xs text-slate-600 truncate">Klik untuk pilih file foto (simulasi)...</span>
+                                <input type="file" accept="image/*" class="hidden" onchange="handleFileSelect(this)">
+                            </label>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-xl shadow-sm transition-all active:scale-[0.99]">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Kirim Setoran
+                        </button>
+                    </form>
+
+                    <!-- Riwayat Setoran User -->
+                    <div class="mt-6 pt-5 border-t border-slate-200">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Riwayat Setoran Saya</h4>
+                        <div id="user-riwayat-list" class="space-y-2.5 max-h-52 overflow-y-auto pr-1">
+                            <!-- Diisi lewat JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- b) Katalog Tukar Poin -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="p-2 bg-amber-100 text-amber-700 rounded-lg">
+                                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">Katalog Produk Budidaya (Tukar Poin)</h3>
+                                <p class="text-xs text-slate-500">Kumpulkan poin dari verifikasi sampah untuk menukar produk ini</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full self-start">
+                            1 kg sampah = 10 Poin
+                        </span>
+                    </div>
+
+                    <div id="katalog-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Diisi lewat JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODE ADMIN -->
+            <div id="view-admin" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- a) Daftar Setoran Masuk (Verifikasi) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="p-2 bg-blue-100 text-blue-700 rounded-lg">
+                                <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">Manajemen Setoran Limbah Masuk</h3>
+                                <p class="text-xs text-slate-500">Verifikasi berat asli untuk otomatis menambahkan poin ke User</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="admin-setoran-list" class="space-y-3">
+                        <!-- Diisi lewat JS -->
+                    </div>
+                </div>
+
+                <!-- b) Form Produksi Kompos & c) Log Transaksi -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Jembatan Utama: Produksi Kompos -->
+                    <div class="bg-white rounded-2xl border-2 border-emerald-200 shadow-sm p-5 sm:p-6">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <div class="p-2 bg-emerald-100 text-emerald-700 rounded-lg">
+                                <i data-lucide="flask-conical" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Jembatan Utama</span>
+                                <h3 class="font-bold text-slate-900 leading-tight">Produksi Kompos</h3>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">
+                            Olah sampah yang sudah diverifikasi (<strong class="text-slate-700" id="admin-label-sampah">5 kg</strong> tersedia) menjadi stok kompos siap pakai.
+                        </p>
+
+                        <form onsubmit="handleProduksiSubmit(event)" class="space-y-3">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Sampah Diolah (kg)</label>
+                                    <input type="number" id="prod-input-sampah" min="1" value="5" required
+                                        class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Hasil Kompos (kg)</label>
+                                    <input type="number" id="prod-output-kompos" min="1" value="2" required
+                                        class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50">
+                                </div>
+                            </div>
+                            <button type="submit"
+                                class="w-full flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 px-4 rounded-xl shadow-sm transition-all text-sm">
+                                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                Olah Sampah Jadi Kompos
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- c) Log Transaksi Penukaran Poin -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <div class="p-2 bg-slate-100 text-slate-700 rounded-lg">
+                                <i data-lucide="receipt" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">Log Transaksi Penukaran</h3>
+                                <p class="text-xs text-slate-500">Daftar penukaran poin oleh User</p>
+                            </div>
+                        </div>
+                        <div id="admin-transaksi-list" class="space-y-2.5 max-h-56 overflow-y-auto pr-1">
+                            <!-- Diisi lewat JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: PETA DATABASE (5 TABEL LARAVEL)                    -->
+        <!-- ========================================================= -->
+        <section id="tab-database" class="hidden fade-in space-y-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Peta Database: 5 Tabel Inti di Laravel</h2>
+                        <p class="text-sm text-slate-500">Struktur ini cukup sederhana untuk proyek kelompok, tetapi sudah mencakup relasi Eloquent ORM &amp; file upload.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-full self-start">
+                        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                        5 Migrations &amp; 5 Models
+                    </span>
+                </div>
+
+                <!-- Grid 5 Kartu Tabel -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="db-cards-container">
+                    <!-- Diisi lewat JS -->
+                </div>
+            </div>
+
+            <!-- Panduan Singkat Relasi -->
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 sm:p-6">
+                <h3 class="font-bold text-emerald-900 text-sm mb-3 flex items-center gap-2">
+                    <i data-lucide="link" class="w-4 h-4"></i>
+                    Cara Membaca Relasi Antar Tabel (Bahasa Sehari-hari)
+                </h3>
+                <ul class="space-y-2 text-sm text-emerald-800">
+                    <li class="flex items-start gap-2">
+                        <span class="font-bold text-emerald-600 mt-0.5">&bull;</span>
+                        <span><strong>users &rarr; setoran_limbah (One-to-Many):</strong> Satu User boleh menyetor sampah organik berkali-kali.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="font-bold text-emerald-600 mt-0.5">&bull;</span>
+                        <span><strong>users &rarr; transaksi (One-to-Many):</strong> Satu User boleh melakukan banyak transaksi tukar poin.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="font-bold text-emerald-600 mt-0.5">&bull;</span>
+                        <span><strong>produk_budidaya &rarr; transaksi (One-to-Many):</strong> Satu produk (misal Bibit Cabai) bisa dibeli/ditukar oleh banyak transaksi.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="font-bold text-emerald-600 mt-0.5">&bull;</span>
+                        <span><strong>produksi_kompos (Mandiri / Admin):</strong> Mencatat batch pengolahan sampah masuk menjadi kompos siap pakai sebagai jembatan ke <em>produk_budidaya</em>.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-center text-xs text-slate-500">
+            Canvas Pembelajaran Interaktif &bull; Proyek Kelompok PWL Laravel 12: <strong>Bank Sampah &amp; Kebun Digital</strong>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // ============================================================
+        // DATA TAB 1: ALUR EKONOMI SIRKULAR
+        // ============================================================
+        const flowSteps = [
+            {
+                id: 1,
+                label: 'Tahap 1',
+                title: 'User Setor Limbah',
+                shortDesc: 'Sisa makanan / daun + foto',
+                icon: 'upload-cloud',
+                color: 'emerald',
+                whatHappens: 'User mengisi form penyetoran sampah organik (jenis sampah, perkiraan berat dalam kg, pilih drop point/jemput), lalu mengunggah foto bukti sampah. Status awal otomatis "Menunggu".',
+                actor: 'User (Masyarakat / Mahasiswa)',
+                tables: ['users', 'setoran_limbah']
+            },
+            {
+                id: 2,
+                label: 'Tahap 2',
+                title: 'Admin Verifikasi',
+                shortDesc: 'Input berat asli → poin masuk',
+                icon: 'clipboard-check',
+                color: 'blue',
+                whatHappens: 'Admin mengecek foto dan menimbang sampah asli yang masuk. Setelah klik Verifikasi & input berat asli, status berubah jadi "Diverifikasi" dan saldo poin User otomatis bertambah (misal 1 kg = 10 poin).',
+                actor: 'Admin Pengelola',
+                tables: ['setoran_limbah', 'users']
+            },
+            {
+                id: 3,
+                label: 'Tahap 3',
+                title: 'Olah Jadi Kompos',
+                shortDesc: 'Jembatan utama sistem',
+                icon: 'flask-conical',
+                color: 'teal',
+                whatHappens: 'Ini adalah jembatan utama yang menyatukan bank sampah dan kebun! Admin mencatat batch pengolahan, misalnya 5 kg sampah terverifikasi diolah menghasilkan 2 kg kompos siap pakai.',
+                actor: 'Admin Pengelola',
+                tables: ['produksi_kompos']
+            },
+            {
+                id: 4,
+                label: 'Tahap 4',
+                title: 'Produk Budidaya',
+                shortDesc: 'Pupuk, bibit & sayur segar',
+                icon: 'sprout',
+                color: 'green',
+                whatHappens: 'Hasil kompos dan panen kebun dikelola Admin sebagai katalog produk yang lengkap dengan foto produk, stok tersedia, dan harga tukar dalam satuan poin.',
+                actor: 'Admin Pengelola',
+                tables: ['produk_budidaya']
+            },
+            {
+                id: 5,
+                label: 'Tahap 5',
+                title: 'User Tukar Poin',
+                shortDesc: 'Poin berkurang, stok berkurang',
+                icon: 'shopping-bag',
+                color: 'amber',
+                whatHappens: 'User menukar saldo poinnya dengan pupuk kompos, bibit tanaman, media tanam, atau sayur segar. Jika poin cukup dan stok ada, poin User berkurang, stok produk berkurang, dan tercatat di tabel transaksi.',
+                actor: 'User (Pembeli / Pembudidaya)',
+                tables: ['users', 'produk_budidaya', 'transaksi']
+            }
+        ];
+
+        let activeStepId = 1;
+
+        function renderFlowSteps() {
+            const container = document.getElementById('flow-steps-container');
+            container.innerHTML = flowSteps.map((step) => {
+                const isActive = step.id === activeStepId;
+                return `
+                    <button onclick="selectFlowStep(${step.id})"
+                        class="group text-left p-4 rounded-xl border-2 transition-all flex flex-col justify-between relative ${
+                            isActive
+                                ? 'border-emerald-600 bg-emerald-50/70 shadow-md -translate-y-0.5'
+                                : 'border-slate-200 bg-white hover:border-emerald-300 hover:bg-slate-50'
+                        }">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${
+                                    isActive ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'
+                                }">${step.label}</span>
+                                <i data-lucide="${step.icon}" class="w-5 h-5 ${isActive ? 'text-emerald-700' : 'text-slate-400 group-hover:text-emerald-600'}"></i>
+                            </div>
+                            <h3 class="font-bold text-sm text-slate-900 leading-snug mb-1">${step.title}</h3>
+                            <p class="text-xs text-slate-500">${step.shortDesc}</p>
+                        </div>
+                        ${step.id < 5 ? `<div class="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white border border-slate-300 items-center justify-center text-slate-400 shadow-sm"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></div>` : ''}
+                    </button>
+                `;
+            }).join('');
+
+            const detail = flowSteps.find(s => s.id === activeStepId);
+            const detailCard = document.getElementById('flow-detail-card');
+            detailCard.innerHTML = `
+                <div class="bg-emerald-700 text-white px-5 sm:px-6 py-3.5 flex items-center gap-3">
+                    <div class="p-1.5 bg-white/15 rounded-lg">
+                        <i data-lucide="${detail.icon}" class="w-5 h-5 text-emerald-100"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold">${detail.label}</span>
+                        <h3 class="font-bold text-base sm:text-lg leading-tight">${detail.title}</h3>
+                    </div>
+                </div>
+                <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="md:col-span-2 bg-slate-50 rounded-xl p-4 border border-slate-200">
+                        <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1.5 flex items-center gap-1.5">
+                            <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+                            Apa yang terjadi?
+                        </p>
+                        <p class="text-sm text-slate-700 leading-relaxed">${detail.whatHappens}</p>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Siapa pelakunya?</p>
+                            <p class="text-sm font-semibold text-slate-900 flex items-center gap-2">
+                                <i data-lucide="user-check" class="w-4 h-4 text-emerald-600"></i>
+                                ${detail.actor}
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tabel database terlibat:</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${detail.tables.map(t => `<code class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg border border-emerald-200">${t}</code>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function selectFlowStep(id) {
+            activeStepId = id;
+            renderFlowSteps();
+        }
+
+        // ============================================================
+        // DATA & LOGIKA TAB 2: SIMULASI LIVE
+        // ============================================================
+        const simState = {
+            poin: 20,
+            sampahSiapOlah: 5,
+            stokKompos: 2,
+            selectedFileName: 'foto_sampah_dapur.jpg',
+            nextSetoranId: 103,
+            setoranList: [
+                {
+                    id: 101,
+                    jenis: 'Sisa Makanan / Sayuran',
+                    perkiraanKg: 5,
+                    beratAsliKg: 5,
+                    lokasi: 'Bank Sampah Kampus',
+                    foto: 'sisa_sayur_101.jpg',
+                    status: 'Diverifikasi',
+                    poinDidapat: 50
+                },
+                {
+                    id: 102,
+                    jenis: 'Daun Kering & Ranting',
+                    perkiraanKg: 3,
+                    beratAsliKg: null,
+                    lokasi: 'Pos RW 03',
+                    foto: 'daun_kering_102.jpg',
+                    status: 'Menunggu',
+                    poinDidapat: 0
+                }
+            ],
+            produkList: [
+                { id: 1, nama: 'Pupuk Kompos Padat (1 kg)', hargaPoin: 50, stok: 8, icon: 'package', desc: 'Pupuk organik siap pakai untuk tanaman hias & sayur.' },
+                { id: 2, nama: 'Bibit Cabai Rawit', hargaPoin: 30, stok: 10, icon: 'sprout', desc: 'Bibit unggul siap tanam di polybag atau pekarangan.' },
+                { id: 3, nama: 'Media Tanam Organik', hargaPoin: 40, stok: 6, icon: 'layers', desc: 'Campuran tanah subur, sekam bakar, dan kompos.' },
+                { id: 4, nama: 'Paket Sayur Segar', hargaPoin: 25, stok: 5, icon: 'leaf', desc: 'Hasil panen kebun digital bebas pestisida kimia.' }
+            ],
+            transaksiList: [
+                { id: 'TRX-001', produk: 'Paket Sayur Segar', poin: 25, waktu: 'Hari ini, 10:15' }
+            ]
+        };
+
+        function updateStatsUI() {
+            document.getElementById('stat-poin').textContent = simState.poin;
+            document.getElementById('stat-sampah').textContent = simState.sampahSiapOlah;
+            document.getElementById('stat-kompos').textContent = simState.stokKompos;
+            const labelSampah = document.getElementById('admin-label-sampah');
+            if (labelSampah) labelSampah.textContent = `${simState.sampahSiapOlah} kg`;
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('sim-toast');
+            const text = document.getElementById('sim-toast-text');
+            const icon = document.getElementById('sim-toast-icon');
+
+            toast.className = 'rounded-xl px-4 py-3 text-sm font-medium flex items-center justify-between gap-3 border shadow-sm ';
+            if (type === 'error') {
+                toast.className += 'bg-rose-50 text-rose-800 border-rose-200';
+                icon.setAttribute('data-lucide', 'alert-circle');
+            } else {
+                toast.className += 'bg-emerald-50 text-emerald-800 border-emerald-200';
+                icon.setAttribute('data-lucide', 'check-circle-2');
+            }
+            text.textContent = message;
+            toast.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function hideToast() {
+            document.getElementById('sim-toast').classList.add('hidden');
+        }
+
+        function switchRole(role) {
+            const viewUser = document.getElementById('view-user');
+            const viewAdmin = document.getElementById('view-admin');
+            const btnUser = document.getElementById('role-btn-user');
+            const btnAdmin = document.getElementById('role-btn-admin');
+
+            if (role === 'user') {
+                viewUser.classList.remove('hidden');
+                viewAdmin.classList.add('hidden');
+                btnUser.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-emerald-600 text-white shadow-sm';
+                btnAdmin.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+            } else {
+                viewUser.classList.add('hidden');
+                viewAdmin.classList.remove('hidden');
+                btnAdmin.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-slate-800 text-white shadow-sm';
+                btnUser.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+            }
+            renderSimulation();
+        }
+
+        function handleFileSelect(input) {
+            if (input.files && input.files[0]) {
+                simState.selectedFileName = input.files[0].name;
+                document.getElementById('file-label').textContent = `File dipilih: ${input.files[0].name}`;
+            }
+        }
+
+        function handleSetorSubmit(e) {
+            e.preventDefault();
+            const jenis = document.getElementById('input-jenis').value;
+            const berat = parseInt(document.getElementById('input-berat').value, 10) || 1;
+            const lokasi = document.getElementById('input-lokasi').value;
+
+            simState.setoranList.unshift({
+                id: simState.nextSetoranId++,
+                jenis,
+                perkiraanKg: berat,
+                beratAsliKg: null,
+                lokasi,
+                foto: simState.selectedFileName,
+                status: 'Menunggu',
+                poinDidapat: 0
+            });
+
+            showToast(`Setoran "${jenis}" (${berat} kg) berhasil dikirim! Ganti ke "Peran: Admin" untuk memverifikasinya.`);
+            renderSimulation();
+        }
+
+        function verifikasiSetoran(id) {
+            const inputEl = document.getElementById(`berat-asli-${id}`);
+            const beratAsli = parseInt(inputEl.value, 10);
+            if (!beratAsli || beratAsli <= 0) {
+                showToast('Masukkan berat asli yang valid (minimal 1 kg).', 'error');
+                return;
+            }
+            const item = simState.setoranList.find(s => s.id === id);
+            if (!item || item.status === 'Diverifikasi') return;
+
+            const poinBaru = beratAsli * 10;
+            item.beratAsliKg = beratAsli;
+            item.status = 'Diverifikasi';
+            item.poinDidapat = poinBaru;
+
+            simState.poin += poinBaru;
+            simState.sampahSiapOlah += beratAsli;
+
+            showToast(`Setoran #${id} diverifikasi (${beratAsli} kg)! Poin User +${poinBaru} dan Sampah Siap Olah +${beratAsli} kg.`);
+            renderSimulation();
+        }
+
+        function handleProduksiSubmit(e) {
+            e.preventDefault();
+            const sampahDipakai = parseInt(document.getElementById('prod-input-sampah').value, 10) || 0;
+            const komposDihasilkan = parseInt(document.getElementById('prod-output-kompos').value, 10) || 0;
+
+            if (sampahDipakai <= 0 || komposDihasilkan <= 0) {
+                showToast('Nilai input sampah dan hasil kompos harus lebih dari 0.', 'error');
+                return;
+            }
+            if (sampahDipakai > simState.sampahSiapOlah) {
+                showToast(`Sampah siap olah tidak cukup (tersedia ${simState.sampahSiapOlah} kg). Verifikasi setoran dulu!`, 'error');
+                return;
+            }
+
+            simState.sampahSiapOlah -= sampahDipakai;
+            simState.stokKompos += komposDihasilkan;
+            showToast(`Berhasil mengolah ${sampahDipakai} kg sampah menjadi ${komposDihasilkan} kg kompos siap pakai!`);
+            renderSimulation();
+        }
+
+        function tukarPoin(produkId) {
+            const produk = simState.produkList.find(p => p.id === produkId);
+            if (!produk) return;
+
+            if (produk.stok <= 0) {
+                showToast(`Stok ${produk.nama} sudah habis.`, 'error');
+                return;
+            }
+            if (simState.poin < produk.hargaPoin) {
+                showToast(`Poin tidak cukup untuk menukar ${produk.nama}.`, 'error');
+                return;
+            }
+
+            simState.poin -= produk.hargaPoin;
+            produk.stok -= 1;
+
+            const now = new Date();
+            const jam = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+            simState.transaksiList.unshift({
+                id: `TRX-${String(simState.transaksiList.length + 1).padStart(3, '0')}`,
+                produk: produk.nama,
+                poin: produk.hargaPoin,
+                waktu: `Hari ini, ${jam}`
+            });
+
+            showToast(`Berhasil menukar ${produk.hargaPoin} poin dengan ${produk.nama}!`);
+            renderSimulation();
+        }
+
+        function renderSimulation() {
+            updateStatsUI();
+
+            // 1. Render Riwayat Setoran User
+            const riwayatEl = document.getElementById('user-riwayat-list');
+            riwayatEl.innerHTML = simState.setoranList.map(item => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0">
+                        <p class="font-semibold text-slate-800 truncate">${item.jenis}</p>
+                        <p class="text-slate-500">${item.perkiraanKg} kg &bull; ${item.lokasi}</p>
+                    </div>
+                    <span class="shrink-0 font-semibold px-2.5 py-1 rounded-full ${
+                        item.status === 'Diverifikasi'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-amber-100 text-amber-800'
+                    }">
+                        ${item.status === 'Diverifikasi' ? `+${item.poinDidapat} Poin` : 'Menunggu'}
+                    </span>
+                </div>
+            `).join('');
+
+            // 2. Render Katalog Produk User
+            const katalogEl = document.getElementById('katalog-grid');
+            katalogEl.innerHTML = simState.produkList.map(p => {
+                const bisaTukar = simState.poin >= p.hargaPoin && p.stok > 0;
+                return `
+                    <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between bg-slate-50/50 hover:border-emerald-300 transition-colors">
+                        <div>
+                            <div class="flex items-start justify-between mb-2.5">
+                                <div class="p-2 bg-emerald-100 text-emerald-700 rounded-lg">
+                                    <i data-lucide="${p.icon}" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-xs font-semibold px-2 py-0.5 rounded-md ${p.stok > 0 ? 'bg-slate-200 text-slate-700' : 'bg-rose-100 text-rose-700'}">
+                                    Stok: ${p.stok}
+                                </span>
+                            </div>
+                            <h4 class="font-bold text-sm text-slate-900 mb-1">${p.nama}</h4>
+                            <p class="text-xs text-slate-500 mb-3">${p.desc}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-slate-200">
+                            <span class="font-extrabold text-amber-700 text-sm">${p.hargaPoin} Poin</span>
+                            <button onclick="tukarPoin(${p.id})" ${!bisaTukar ? 'disabled' : ''}
+                                class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                                    bisaTukar
+                                        ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer'
+                                        : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                                }">
+                                ${p.stok <= 0 ? 'Habis' : (simState.poin < p.hargaPoin ? 'Poin Kurang' : 'Tukar Poin')}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 3. Render Setoran Masuk Admin
+            const adminListEl = document.getElementById('admin-setoran-list');
+            adminListEl.innerHTML = simState.setoranList.map(item => `
+                <div class="p-4 rounded-xl border ${item.status === 'Menunggu' ? 'border-amber-200 bg-amber-50/40' : 'border-slate-200 bg-slate-50'}">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <div>
+                            <span class="text-xs font-bold text-slate-500">#${item.id} &bull; ${item.lokasi}</span>
+                            <h4 class="font-bold text-sm text-slate-900">${item.jenis}</h4>
+                            <p class="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
+                                <i data-lucide="image" class="w-3.5 h-3.5"></i> ${item.foto} (Perkiraan: ${item.perkiraanKg} kg)
+                            </p>
+                        </div>
+                        <span class="self-start sm:self-center text-xs font-bold px-2.5 py-1 rounded-full ${
+                            item.status === 'Diverifikasi'
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : 'bg-amber-200 text-amber-900'
+                        }">
+                            ${item.status}
+                        </span>
+                    </div>
+                    ${item.status === 'Menunggu' ? `
+                        <div class="mt-3 pt-3 border-t border-amber-200/70 flex flex-wrap items-center gap-2">
+                            <label class="text-xs font-semibold text-slate-700">Berat asli (kg):</label>
+                            <input type="number" id="berat-asli-${item.id}" value="${item.perkiraanKg}" min="1"
+                                class="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold outline-none focus:ring-2 focus:ring-emerald-500">
+                            <button onclick="verifikasiSetoran(${item.id})"
+                                class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-1.5 rounded-lg transition-all shadow-sm">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                Verifikasi &amp; Input Berat Asli
+                            </button>
+                        </div>
+                    ` : `
+                        <p class="mt-2 pt-2 border-t border-slate-200 text-xs text-emerald-700 font-semibold">
+                            Terverifikasi ${item.beratAsliKg} kg &rarr; User mendapat +${item.poinDidapat} poin
+                        </p>
+                    `}
+                </div>
+            `).join('');
+
+            // 4. Render Log Transaksi Admin
+            const trxEl = document.getElementById('admin-transaksi-list');
+            if (simState.transaksiList.length === 0) {
+                trxEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Belum ada transaksi penukaran poin.</p>`;
+            } else {
+                trxEl.innerHTML = simState.transaksiList.map(t => `
+                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2 text-xs">
+                        <div>
+                            <p class="font-bold text-slate-800">${t.produk}</p>
+                            <p class="text-slate-500">${t.id} &bull; ${t.waktu}</p>
+                        </div>
+                        <span class="font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-1 rounded-md">-${t.poin} Poin</span>
+                    </div>
+                `).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        // ============================================================
+        // DATA TAB 3: PETA DATABASE (5 TABEL LARAVEL)
+        // ============================================================
+        const dbTables = [
+            {
+                name: 'users',
+                relation: 'One-to-Many → setoran_limbah & transaksi',
+                desc: 'Menyimpan akun login (User & Admin) sekaligus saldo poin yang terkumpul dari setoran sampah.',
+                cols: [
+                    { name: 'id', type: 'PK (bigint)' },
+                    { name: 'name, email, password', type: 'string' },
+                    { name: 'role', type: "enum('admin','user')" },
+                    { name: 'poin', type: 'integer (default 0)' }
+                ]
+            },
+            {
+                name: 'setoran_limbah',
+                relation: 'BelongsTo → users',
+                desc: 'Mencatat pengajuan sampah organik dari User lengkap dengan foto bukti upload dan status verifikasi.',
+                cols: [
+                    { name: 'id', type: 'PK (bigint)' },
+                    { name: 'user_id', type: 'FK → users.id' },
+                    { name: 'jenis_sampah', type: 'string' },
+                    { name: 'berat_perkiraan / berat_asli', type: 'float' },
+                    { name: 'foto_bukti', type: 'string (file path)' },
+                    { name: 'status', type: "enum('menunggu','diverifikasi')" }
+                ]
+            },
+            {
+                name: 'produksi_kompos',
+                relation: 'Tabel Jembatan (Dikelola Admin)',
+                desc: 'Mencatat berapa kg sampah terverifikasi yang diolah menjadi berapa kg kompos siap pakai.',
+                cols: [
+                    { name: 'id', type: 'PK (bigint)' },
+                    { name: 'tanggal_olah', type: 'date' },
+                    { name: 'jumlah_sampah_kg', type: 'float' },
+                    { name: 'hasil_kompos_kg', type: 'float' },
+                    { name: 'catatan', type: 'text (nullable)' }
+                ]
+            },
+            {
+                name: 'produk_budidaya',
+                relation: 'One-to-Many → transaksi',
+                desc: 'Katalog pupuk kompos, bibit, media tanam, atau sayur segar yang bisa ditukar pakai poin.',
+                cols: [
+                    { name: 'id', type: 'PK (bigint)' },
+                    { name: 'nama_produk', type: 'string' },
+                    { name: 'kategori', type: 'string' },
+                    { name: 'harga_poin', type: 'integer' },
+                    { name: 'stok', type: 'integer' },
+                    { name: 'foto_produk', type: 'string (file path)' }
+                ]
+            },
+            {
+                name: 'transaksi',
+                relation: 'BelongsTo → users & produk_budidaya',
+                desc: 'Mencatat riwayat penukaran poin oleh User terhadap produk di katalog.',
+                cols: [
+                    { name: 'id', type: 'PK (bigint)' },
+                    { name: 'user_id', type: 'FK → users.id' },
+                    { name: 'produk_id', type: 'FK → produk_budidaya.id' },
+                    { name: 'jumlah', type: 'integer' },
+                    { name: 'total_poin', type: 'integer' },
+                    { name: 'status', type: "enum('diproses','selesai')" }
+                ]
+            }
+        ];
+
+        function renderDatabaseCards() {
+            const container = document.getElementById('db-cards-container');
+            container.innerHTML = dbTables.map(tbl => `
+                <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm hover:border-emerald-300 transition-all flex flex-col">
+                    <div class="bg-slate-800 text-white px-4 py-3 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="table" class="w-4 h-4 text-emerald-400"></i>
+                            <code class="font-bold text-sm tracking-wide">${tbl.name}</code>
+                        </div>
+                    </div>
+                    <div class="px-4 py-2 bg-emerald-50 border-b border-emerald-100 text-[11px] font-semibold text-emerald-800">
+                        ${tbl.relation}
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <ul class="space-y-1.5 text-xs">
+                            ${tbl.cols.map(c => `
+                                <li class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100 last:border-0">
+                                    <code class="font-semibold text-slate-800">${c.name}</code>
+                                    <span class="text-[11px] text-slate-500 font-mono">${c.type}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200 leading-relaxed">
+                            ${tbl.desc}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // ============================================================
+        // NAVIGASI TAB
+        // ============================================================
+        function switchTab(tabName) {
+            ['alur', 'simulasi', 'database'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-btn-${t}`);
+                btn.className = 'tab-btn flex items-center gap-2 px-4 sm:px-5 py-3 text-sm font-semibold rounded-t-xl transition-all whitespace-nowrap text-emerald-100 hover:bg-white/10';
+            });
+
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            activeBtn.className = 'tab-btn flex items-center gap-2 px-4 sm:px-5 py-3 text-sm font-semibold rounded-t-xl transition-all whitespace-nowrap bg-slate-50 text-emerald-800 shadow-sm';
+            lucide.createIcons();
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFlowSteps();
+            renderSimulation();
+            renderDatabaseCards();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

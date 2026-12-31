@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upstrink — Dokumentasi Flowchart Interaktif (FC 0 – FC 7)</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --border: #dce5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --amber-800: #92400e;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+      --sky-800: #075985;
+      --sky-100: #e0f2fe;
+      --rose-800: #9f1239;
+      --rose-100: #ffe4e6;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: #eef2f6;
+      color: #0f172a;
+      padding: 0.12em 0.4em;
+      border-radius: 5px;
+      overflow-wrap: anywhere;
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(125deg, var(--emerald-900) 0%, var(--emerald-700) 60%, #0f766e 100%);
+      color: #ffffff;
+      padding: 20px 0 0;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #a7f3d0;
+      margin: 0 0 4px;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 78, 59, 0.55);
+      border: 1px solid rgba(167, 243, 208, 0.3);
+      color: #ecfdf5;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #34d399;
+      display: inline-block;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 0;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #d1fae5;
+      padding: 10px 14px;
+      border-radius: 10px 10px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background: var(--bg);
+      color: var(--emerald-900);
+    }
+
+    .tab-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ecfdf5;
+    }
+
+    .tab-btn.active .tab-tag {
+      background: var(--emerald-100);
+      color: var(--emerald-800);
+    }
+
+    /* Main */
+    .main-wrap {
+      padding: 18px 0 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* SSOT Banner */
+    .ssot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ssot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ssot-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--emerald-700);
+      margin: 0 0 4px;
+    }
+
+    .ssot-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 2px;
+    }
+
+    .ssot-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Flowchart Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+
+    .panel-header > div:first-child {
+      flex: 1 1 360px;
+      min-width: 0;
+    }
+
+    .fc-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .fc-code {
+      background: var(--emerald-800);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+
+    .fc-actor-pill {
+      background: var(--sky-100);
+      color: var(--sky-800);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .fc-pass-pill {
+      background: var(--emerald-100);
+      color: var(--emerald-800);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .panel-desc {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      max-width: 78ch;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #eef2f6;
+      border-color: #94a3b8;
+    }
+
+    .btn-primary {
+      background: var(--emerald-700);
+      border-color: var(--emerald-700);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-800);
+      border-color: var(--emerald-800);
+    }
+
+    .zoom-readout {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 44px;
+      text-align: center;
+    }
+
+    /* Connector jump strip */
+    .connector-strip {
+      padding: 10px 18px;
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      font-size: 12.5px;
+    }
+
+    .conn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .conn-label {
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .conn-chip {
+      appearance: none;
+      border: 1px solid #a7f3d0;
+      background: var(--emerald-50);
+      color: var(--emerald-800);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .conn-chip:hover {
+      background: var(--emerald-100);
+    }
+
+    /* Diagram Canvas */
+    .diagram-viewport {
+      width: 100%;
+      overflow: auto;
+      background:
+        radial-gradient(circle at 1px 1px, #dce5e1 1px, transparent 0) 0 0 / 20px 20px,
+        #fbfdfc;
+      padding: 18px;
+      min-height: 360px;
+      max-height: 76vh;
+      position: relative;
+    }
+
+    .diagram-stage {
+      transform-origin: top left;
+      display: inline-block;
+      min-width: 100%;
+    }
+
+    .diagram-stage svg {
+      display: block;
+      margin: 0 auto;
+      height: auto;
+      max-width: none !important;
+    }
+
+    .diagram-stage.fit-mode {
+      display: block;
+      width: 100%;
+      transform: none !important;
+    }
+
+    .diagram-stage.fit-mode svg {
+      width: auto !important;
+      max-width: 100% !important;
+      height: auto !important;
+    }
+
+    .diagram-error {
+      background: var(--rose-100);
+      color: var(--rose-800);
+      border: 1px solid #fda4af;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .source-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px 18px;
+      overflow-x: auto;
+    }
+
+    .source-drawer.open {
+      display: block;
+    }
+
+    .source-drawer pre {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre;
+    }
+
+    /* Detail Grid */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--emerald-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .card li + li {
+      margin-top: 6px;
+    }
+
+    .card strong {
+      color: var(--text);
+    }
+
+    /* Legend Table */
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .legend-item {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .legend-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--emerald-100);
+      color: var(--emerald-900);
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* QA Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-muted);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    td:first-child code {
+      white-space: nowrap;
+    }
+
+    .status-pass {
+      display: inline-block;
+      background: var(--emerald-100);
+      color: var(--emerald-800);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 12px 16px 24px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .ssot-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .legend-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .ssot-grid,
+      .details-grid,
+      .legend-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel-header,
+      .connector-strip,
+      .card {
+        padding: 13px 14px;
+      }
+
+      .diagram-viewport {
+        padding: 12px;
+        min-height: 280px;
+      }
+
+      .header-badge {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/>
+              <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/>
+              <path d="m14 16-3 3 3 3"/>
+              <path d="M8.293 13.596 7.196 9.5 3.1 10.598"/>
+              <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/>
+              <path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">Final Project PWL Laravel 12 • Ekonomi Sirkular</p>
+            <h1 class="site-title">Upstrink — Bank Sampah &amp; Kebun Digital (FC 0 – FC 7)</h1>
+          </div>
+        </div>
+        <div class="header-badge">
+          <span class="dot-live" aria-hidden="true"></span>
+          <span>Mandor QA: 8/8 Flowchart PASS</span>
+        </div>
+      </div>
+
+      <nav class="tab-bar" role="tablist" aria-label="Navigasi Flowchart">
+        <button class="tab-btn active" data-tab="fc0" role="tab" aria-selected="true">FC 0 <span class="tab-tag">Arsitektur</span></button>
+        <button class="tab-btn" data-tab="fc1" role="tab" aria-selected="false">FC 1 <span class="tab-tag">Landing</span></button>
+        <button class="tab-btn" data-tab="fc2" role="tab" aria-selected="false">FC 2 <span class="tab-tag">Auth</span></button>
+        <button class="tab-btn" data-tab="fc3" role="tab" aria-selected="false">FC 3 <span class="tab-tag">Setor</span></button>
+        <button class="tab-btn" data-tab="fc4" role="tab" aria-selected="false">FC 4 <span class="tab-tag">Verifikasi</span></button>
+        <button class="tab-btn" data-tab="fc5" role="tab" aria-selected="false">FC 5 <span class="tab-tag">Kompos</span></button>
+        <button class="tab-btn" data-tab="fc6" role="tab" aria-selected="false">FC 6 <span class="tab-tag">Katalog CRUD</span></button>
+        <button class="tab-btn" data-tab="fc7" role="tab" aria-selected="false">FC 7 <span class="tab-tag">Tukar Poin</span></button>
+        <button class="tab-btn" data-tab="qa" role="tab" aria-selected="false">QA Report <span class="tab-tag">Mandor</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- Pinned SSOT Bar -->
+    <section class="ssot-grid" aria-label="Aturan Terkunci Single Source of Truth">
+      <div class="ssot-card">
+        <p class="ssot-label">Aturan Poin Baku</p>
+        <p class="ssot-value">1 kg = 10 poin</p>
+        <p class="ssot-note"><code>poin_didapat = berat_asli × 10</code> (hanya saat status <code>Diverifikasi</code>).</p>
+      </div>
+      <div class="ssot-card">
+        <p class="ssot-label">Gudang Bahan Baku vs Katalog</p>
+        <p class="ssot-value">Curah (kg) ≠ Kemasan (pcs)</p>
+        <p class="ssot-note">Terhubung hanya lewat alokasi <code>kemas_katalog</code> di FC 5.</p>
+      </div>
+      <div class="ssot-card">
+        <p class="ssot-label">4 Kategori Mitra Offline</p>
+        <p class="ssot-value">Pengumpulan • Budidaya • Benih • Lainnya</p>
+        <p class="ssot-note">Terpusat di Admin via <code>config/mitra.php</code>; nol login/role Mitra.</p>
+      </div>
+      <div class="ssot-card">
+        <p class="ssot-label">5 Tabel Inti Laravel 12</p>
+        <p class="ssot-value">users, setoran, kompos, produk, transaksi</p>
+        <p class="ssot-note">Upload aman <code>JPG/PNG ≤ 2 MB</code> di <code>storage/app/public</code>.</p>
+      </div>
+    </section>
+
+    <!-- Active Flowchart View -->
+    <section id="fc-view">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="fc-title-row">
+              <span class="fc-code" id="fc-code">FC 0</span>
+              <span class="fc-actor-pill" id="fc-actor">Publik, User, Admin, Sistem</span>
+              <span class="fc-pass-pill">Status QA: PASS</span>
+            </div>
+            <h2 class="panel-title" id="fc-title">Memuat...</h2>
+            <p class="panel-desc" id="fc-desc"></p>
+          </div>
+          <div class="toolbar" aria-label="Kontrol Diagram">
+            <button class="btn" id="btn-zoom-out" title="Perkecil">− Zoom</button>
+            <span class="zoom-readout" id="zoom-readout">Fit</span>
+            <button class="btn" id="btn-zoom-in" title="Perbesar">+ Zoom</button>
+            <button class="btn" id="btn-zoom-100" title="Ukuran Asli 100%">100%</button>
+            <button class="btn" id="btn-zoom-fit" title="Sesuaikan Lebar Layar">Fit Lebar</button>
+            <button class="btn" id="btn-toggle-code" title="Lihat/Sembunyikan Kode Mermaid">Kode Mermaid</button>
+            <button class="btn btn-primary" id="btn-download-svg" title="Unduh SVG untuk Draw.io / Laporan">Unduh SVG</button>
+          </div>
+        </div>
+
+        <div class="connector-strip" id="connector-strip"></div>
+
+        <div class="diagram-viewport" id="diagram-viewport">
+          <div class="diagram-stage fit-mode" id="diagram-stage"></div>
+        </div>
+
+        <div class="source-drawer" id="source-drawer">
+          <pre id="mermaid-source-pre"></pre>
+        </div>
+      </div>
+
+      <div class="details-grid" style="margin-top: 16px;">
+        <article class="card">
+          <h3>Tabel, Storage &amp; Aturan Kunci</h3>
+          <ul id="fc-rules-list"></ul>
+        </article>
+        <article class="card">
+          <h3>Catatan Implementasi Laravel 12</h3>
+          <ul id="fc-laravel-list"></ul>
+        </article>
+      </div>
+
+      <section class="card" style="margin-top: 16px;">
+        <h3>Legenda 6 Simbol Standar Flowchart</h3>
+        <div class="legend-grid">
+          <div class="legend-item">
+            <span class="legend-badge">(["..."])</span>
+            <div><strong>Oval (Terminator):</strong> Titik Mulai atau Selesai alur proses.</div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-badge">["..."]</span>
+            <div><strong>Persegi Panjang:</strong> Proses sistem, kalkulasi, atau aksi terotomasi.</div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-badge">[/"..."/]</span>
+            <div><strong>Jajar Genjang:</strong> Input form, upload file, atau output tampilan layar.</div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-badge">{"..."}</span>
+            <div><strong>Belah Ketupat:</strong> Keputusan / validasi kondisi (Ya / Tidak / Role).</div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-badge">[("...")]</span>
+            <div><strong>Silinder:</strong> Baca / tulis database MySQL atau file storage.</div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-badge">(("..."))</span>
+            <div><strong>Lingkaran:</strong> Konektor navigasi/data antar-flowchart (FC 0–FC 7).</div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- QA Report View -->
+    <section id="qa-view" style="display: none;">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="fc-title-row">
+              <span class="fc-code">MANDOR QA</span>
+              <span class="fc-pass-pill">8 / 8 Flowchart PASS</span>
+            </div>
+            <h2 class="panel-title">Laporan Audit Lintas-Flowchart (Anti-Slop QA)</h2>
+            <p class="panel-desc">Ringkasan verifikasi konsistensi skema 5 tabel, rumus terkunci, 4 kategori mitra offline, konektor antar-FC, serta temuan dan revisi yang telah diterapkan oleh Bot Mandor pada <code>FC-0.md</code> s.d. <code>FC-7.md</code>.</p>
+          </div>
+        </div>
+        <div style="padding: 16px 18px;" class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Nama Flowchart</th>
+                <th>Node / Edge</th>
+                <th>Status Awal</th>
+                <th>Status Akhir</th>
+                <th>Catatan Audit &amp; Perbaikan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>FC 0</code></td>
+                <td>Peta Arsitektur Keseluruhan &amp; Pencatatan Mitra Offline Terpusat</td>
+                <td>40 / 54</td>
+                <td>Revisi Minor</td>
+                <td><span class="status-pass">PASS</span></td>
+                <td>Diselaraskan path <code>storage/app/public/setoran</code>, atribut nullable <code>sumber_mitra</code> / <code>kategori_mitra</code>, dan <code>config('mitra.categories')</code>.</td>
+              </tr>
+              <tr>
+                <td><code>FC 1</code></td>
+                <td>Landing Page (Halaman Publik)</td>
+                <td>22 / 21</td>
+                <td>Revisi Minor</td>
+                <td><span class="status-pass">PASS</span></td>
+                <td>Dilengkapi metadata <code>Koneksi Masuk</code> (<code>FC 2</code>, <code>FC 6</code>, <code>FC 7</code>) agar simetris dengan konektor keluar.</td>
+              </tr>
+              <tr>
+                <td><code>FC 2</code></td>
+                <td>Autentikasi, Otorisasi Role &amp; Logout (Middleware)</td>
+                <td>36 / 39</td>
+                <td>Revisi Sedang</td>
+                <td><span class="status-pass">PASS</span></td>
+                <td>Ditambahkan jalur Admin ke <code>FC 7</code> (Manajemen Pesanan) &amp; pemisahan atribusi modul <code>FC 6</code> vs <code>FC 7</code>.</td>
+              </tr>
+              <tr>
+                <td><code>FC 3</code></td>
+                <td>Setor Limbah &amp; File Upload (Sisi User)</td>
+                <td>24 / 26</td>
+                <td>Revisi Sedang</td>
+                <td><span class="status-pass">PASS</span></td>
+                <td>Diseragamkan <code>config('mitra.categories.Pengumpulan', [])</code> dan urutan atomik <code>destroy()</code> (<code>DB::transaction</code> + <code>lockForUpdate</code> sebelum hapus file).</td>
+              </tr>
+              <tr>
+                <td><code>FC 4</code></td>
+                <td>Verifikasi Setoran &amp; Penambahan Poin (Admin ↔ Sistem)</td>
+                <td>27 / 28</td>
+                <td>Revisi Minor</td>
+                <td><span class="status-pass">PASS</span></td>
+                <td>Dirapikan urutan definisi edge konektor masuk <code>C_IN2</code>/<code>C_IN3</code> setelah <code>N_START</code>.</td>
+              </tr>
+              <tr>
+                <td><code>FC 5</code></td>
+                <td>Produksi Kompos &amp; Gudang Bahan Baku Curah (Admin)</td>
+                <td>30 / 34</td>
+                <td>PASS</td>
+                <td><span class="status-pass">PASS</span></td>
+                <td>Rumus <code>Sampah Siap Olah</code>, <code>Stok Kompos Curah (kg)</code>, dan pemisahan ketat dari <code>produk_budidaya.stok (pcs)</code> bersih.</td>
+              </tr>
+              <tr>
+                <td><code>FC 6</code></td>
+                <td>Manajemen Katalog Produk Budidaya (CRUD Admin)</td>
+                <td>40 / 48</td>
+                <td>Revisi Sedang</td>
+                <td><span class="status-pass">PASS</span></td>
+                <td>Dihapus nilai <code>'Internal'</code> dari enum <code>kategori_mitra</code> (tetap 4 kategori baku / <code>NULL</code> untuk internal) dan diperbaiki urutan update foto (simpan baru → update DB → hapus lama).</td>
+              </tr>
+              <tr>
+                <td><code>FC 7</code></td>
+                <td>Katalog, Tukar Poin &amp; Penyelesaian Pesanan (User ↔ Sistem ↔ Admin)</td>
+                <td>33 / 32</td>
+                <td>Revisi Minor</td>
+                <td><span class="status-pass">PASS</span></td>
+                <td>Dihubungkan node <code>DB_TRANSAKSI</code> ke <code>IO_ADM_LIST</code> serta dipertegas guard <code>lockForUpdate &amp; cek status=='Diproses'</code> pada aksi Admin.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="details-grid" style="margin-top: 16px;">
+        <article class="card">
+          <h3>Verifikasi Rumus &amp; Pemisahan Stok</h3>
+          <ul>
+            <li><strong>Konversi Poin:</strong> <code>1 kg = 10 poin</code> (<code>poin_didapat = berat_asli × 10</code>, pembulatan <code>PHP_ROUND_HALF_UP</code>).</li>
+            <li><strong>Sampah Siap Olah (kg):</strong> <code>SUM(setoran_limbah.berat_asli WHERE status='Diverifikasi') - SUM(produksi_kompos.berat_sampah_diolah)</code>.</li>
+            <li><strong>Stok Kompos Curah (kg):</strong> <code>SUM(produksi_kompos.hasil_kompos) - SUM(produksi_kompos.kompos_keluar_kg)</code>.</li>
+            <li><strong>Pemisahan Mutlak:</strong> <code>hasil_kompos</code> tidak pernah langsung menambah <code>produk_budidaya.stok</code>; konversi ke <code>pcs</code> wajib lewat <code>kemas_katalog</code> di <code>FC 5</code>.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Verifikasi Keamanan &amp; Edge Cases</h3>
+          <ul>
+            <li><strong>Upload Aman:</strong> <code>JPG/PNG ≤ 2 MB</code> ke <code>storage/app/public/setoran</code> (<code>FC 3</code>) dan <code>storage/app/public/produk</code> (<code>FC 6</code>).</li>
+            <li><strong>Otorisasi Ketat:</strong> Hanya 2 role (<code>'user'</code> dan <code>'admin'</code>); akses lintas role ditolak <code>403 Forbidden</code> (<code>FC 2</code>).</li>
+            <li><strong>Proteksi Hapus &amp; Batal:</strong> Setoran hanya batal jika <code>status = 'Menunggu'</code> (<code>FC 3</code>); produk ditolak hapus jika ada transaksi <code>Diproses</code> (<code>FC 6</code>).</li>
+            <li><strong>Atomisitas DB:</strong> <code>DB::transaction()</code> + <code>lockForUpdate()</code> pada verifikasi (<code>FC 4</code>), kompos (<code>FC 5</code>), dan tukar/refund poin (<code>FC 7</code>).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    Dokumentasi Arsitektur Flowchart Upstrink (<code>./docs/flowcharts-upstrink/</code>) • Selaras dengan <code>MANDOR-QA-REPORT.md</code> dan <code>FC-0.md</code> – <code>FC-7.md</code>
+  </footer>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#ecfdf5',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#059669',
+        lineColor: '#334155',
+        secondaryColor: '#f8fafc',
+        tertiaryColor: '#fffbeb',
+        fontFamily: '"Segoe UI", system-ui, -apple-system, sans-serif',
+        fontSize: '13px'
+      },
+      flowchart: {
+        useMaxWidth: false,
+        htmlLabels: true,
+        curve: 'basis',
+        nodeSpacing: 34,
+        rankSpacing: 46,
+        padding: 12
+      }
+    });
+
+    const FLOWCHARTS = {
+      fc0: {
+        code: 'FC 0',
+        title: 'Peta Arsitektur Keseluruhan & Pencatatan Mitra Offline Terpusat',
+        actor: 'Publik, User, Admin, Sistem',
+        desc: 'Peta konektor end-to-end FC 1 → FC 7, pemisahan Gudang Bahan Baku Kompos Curah (kg) vs Katalog (pcs), serta tata kelola 4 kategori mitra offline terpusat di Admin Upstrink.',
+        incoming: [],
+        outgoing: ['fc1', 'fc2', 'fc3', 'fc4', 'fc5', 'fc6', 'fc7'],
+        rules: [
+          '<strong>5 Tabel Inti:</strong> <code>users</code>, <code>setoran_limbah</code>, <code>produksi_kompos</code>, <code>produk_budidaya</code>, <code>transaksi</code> + <code>config/mitra.php</code>.',
+          '<strong>Mitra Offline Terpusat:</strong> 4 kategori mandiri (<code>Pengumpulan</code>, <code>Budidaya</code>, <code>Benih</code>, <code>Lainnya</code>) — nol akun, nol login, nol dashboard Mitra.',
+          '<strong>Rumus Poin Baku:</strong> <code>1 kg = 10 poin</code> (<code>poin_didapat = berat_asli * 10</code>) saat verifikasi di <code>FC 4</code>.',
+          '<strong>Pemisahan Gudang &amp; Katalog:</strong> Hasil olah curah (<code>kg</code>) hanya pindah ke stok katalog (<code>pcs</code>) melalui aksi <code>kemas_katalog</code> di <code>FC 5</code>.'
+        ],
+        laravel: [
+          '<strong>Konfigurasi Terpusat:</strong> <code>config/mitra.php</code> diakses seragam lewat <code>config(\'mitra.categories\')</code>.',
+          '<strong>Middleware Group:</strong> <code>guest</code> (<code>FC 2</code>), <code>auth + role:user</code> (<code>FC 3</code>, <code>FC 7</code>), <code>auth + role:admin</code> (<code>FC 4</code>–<code>FC 7</code>).',
+          '<strong>Integritas Historis:</strong> Nilai <code>drop_point</code> dan <code>sumber_mitra</code> disimpan pada transaksi/produk agar riwayat tetap aman jika daftar mitra diperbarui.',
+          '<strong>Atomisitas:</strong> Seluruh mutasi saldo poin dan stok wajib dibungkus <code>DB::transaction()</code> + <code>lockForUpdate()</code>.'
+        ],
+        mermaid: `flowchart TD
+    N_START(["Mulai: Peta Arsitektur Upstrink"]) --> IO_PUBLIC[/"Pengunjung Akses Landing Page '/'"/]
+    IO_PUBLIC --> C_FC1(("FC 1"))
+    C_FC1 --> P_LANDING["Landing Page Publik & Etalase 'Mitra Kami'"]
+    P_LANDING --> D_AUTH{"Klik Login / Register?"}
+
+    D_AUTH -->|"Tidak (Mode Publik)"| N_END_PUBLIC(["Selesai: Kunjungan Publik"])
+    D_AUTH -->|"Ya"| C_FC2(("FC 2"))
+
+    C_FC2 --> DB_USERS[("DB: users ('id', 'role', 'poin')")]
+    DB_USERS --> P_AUTH["Auth & Role Middleware ('auth', 'role')"]
+    P_AUTH --> D_ROLE{"Cek users.role?"}
+
+    D_ROLE -->|"role = 'user'"| P_USER_DASH["Portal User (Saldo Poin & Riwayat)"]
+    P_USER_DASH --> D_USER_ACT{"Pilih Menu User?"}
+    D_USER_ACT -->|"Setor Sampah"| C_FC3(("FC 3"))
+    D_USER_ACT -->|"Tukar Poin / Belanja"| C_FC7(("FC 7"))
+
+    C_FC3 --> IO_SETOR[/"Input Jenis, Berat Perkiraan, Drop Point & Foto Bukti"/]
+    IO_SETOR --> DB_SETORAN[("DB: setoran_limbah & storage/app/public/setoran")]
+    DB_SETORAN -->|"Antrean status = 'Menunggu'"| C_FC4(("FC 4"))
+
+    D_ROLE -->|"role = 'admin'"| P_ADMIN_DASH["Dashboard Admin Upstrink (Pusat Kendali)"]
+    P_ADMIN_DASH --> D_ADMIN_MOD{"Pilih Modul Admin?"}
+    D_ADMIN_MOD -->|"Verifikasi Setoran"| C_FC4
+    D_ADMIN_MOD -->|"Produksi Kompos & Gudang Curah"| C_FC5(("FC 5"))
+    D_ADMIN_MOD -->|"CRUD Katalog Produk"| C_FC6(("FC 6"))
+    D_ADMIN_MOD -->|"Selesaikan / Batalkan Pesanan"| P_ORDER_ADMIN["Proses Resolusi Pesanan Poin di FC 7"]
+    P_ORDER_ADMIN --> C_FC7
+
+    C_FC4 --> P_VERIF["Input berat_asli & Hitung 'poin_didapat = berat_asli * 10'"]
+    P_VERIF --> D_VERIF{"Status Verifikasi Setoran?"}
+    D_VERIF -->|"Ditolak (Poin = 0)"| N_END_ADMIN(["Selesai: Sesi Operasional Admin"])
+    D_VERIF -->|"Diverifikasi (+users.poin & +Sampah Siap Olah kg)"| C_FC5
+
+    C_FC5 --> P_KOMPOS_PROD["Aktivitas 'produksi': Olah Sampah Siap Olah -> hasil_kompos (kg)"]
+    P_KOMPOS_PROD --> DB_KOMPOS[("DB: produksi_kompos & Gudang Bahan Baku Curah (kg)")]
+    DB_KOMPOS --> D_KOMPOS_OUT{"Alokasi Stok Kompos Curah (kg)?"}
+
+    D_KOMPOS_OUT -->|"'pakai_internal' (Kebun & Pembibitan)"| N_END_ADMIN
+    D_KOMPOS_OUT -->|"'kemas_katalog' (Kurangi kg -> Tambah pcs)"| P_KEMAS["Konversi Curah (kg) ke produk_budidaya.stok (pcs)"]
+    P_KEMAS --> C_FC6
+
+    C_FC6 --> P_KATALOG["CRUD Katalog: Sayur, Bibit, Kompos Kemasan ('pcs') + Sumber Mitra"]
+    P_KATALOG --> DB_PRODUK[("DB: produk_budidaya ('stok' pcs, 'sumber_mitra', 'kategori_mitra')")]
+    DB_PRODUK --> C_FC7
+
+    C_FC7 --> P_REDEEM["Tukar Poin ('Diproses' -> Admin 'Selesai' / 'Dibatalkan')"]
+    P_REDEEM --> DB_TRANSAKSI[("DB: transaksi ('qty', 'total_poin', 'status')")]
+    DB_TRANSAKSI --> N_END_SIRKULAR(["Selesai: Siklus Ekonomi Sirkular"])
+
+    subgraph SG_MITRA["Pencatatan Mitra Offline Terpusat (Tanpa Akun, Tanpa Login, Tanpa Dashboard)"]
+        P_MITRA_ADMIN["Pengelolaan Terpusat oleh Admin Upstrink"] --> DB_MITRA_CFG[("Config Terpusat: config/mitra.php (4 Kategori)")]
+        DB_MITRA_CFG --> P_MITRA_1["1. Kategori 'Pengumpulan' (Drop Point & Pengepul Lokal)"]
+        DB_MITRA_CFG --> P_MITRA_2["2. Kategori 'Budidaya' (Kebun Sayur & Lahan Tani)"]
+        DB_MITRA_CFG --> P_MITRA_3["3. Kategori 'Benih' (Mitra Pembibitan & Benih Unggul)"]
+        DB_MITRA_CFG --> P_MITRA_4["4. Kategori 'Lainnya' (Kemasan, Logistik & Operasional)"]
+    end
+
+    P_ADMIN_DASH -.->|"Admin Perbarui Daftar & Relasi Mitra"| P_MITRA_ADMIN
+    DB_MITRA_CFG -.->|"Tampil di Section 'Mitra Kami'"| C_FC1
+    P_MITRA_1 -.->|"Drop Point pada FC 3"| C_FC3
+    P_MITRA_1 -.->|"Penerimaan Fisik pada FC 4"| C_FC4
+    P_MITRA_2 -.->|"Pemakaian Internal Kompos pada FC 5"| C_FC5
+    P_MITRA_2 -.->|"Sumber Produk Sayur/Budidaya pada FC 6"| C_FC6
+    P_MITRA_3 -.->|"Pemakaian Internal Kompos Pembibitan pada FC 5"| C_FC5
+    P_MITRA_3 -.->|"Sumber Produk Bibit pada FC 6"| C_FC6
+    P_MITRA_4 -.->|"Mitra Pendukung Kemasan/Logistik pada FC 1"| C_FC1
+    P_MITRA_4 -.->|"Atribut Sumber Produk pada FC 6"| C_FC6`
+      },
+
+      fc1: {
+        code: 'FC 1',
+        title: 'Landing Page (Halaman Publik)',
+        actor: 'Pengunjung (Guest / User / Admin)',
+        desc: 'Menampilkan statistik dampak publik (read-only), cara kerja ekonomi sirkular 4 langkah, pratinjau katalog tanpa tombol tukar, section Mitra Kami per 4 kategori, dan routing CTA berbasis role.',
+        incoming: ['fc0', 'fc2', 'fc6', 'fc7'],
+        outgoing: ['fc2', 'fc3', 'fc4', 'fc5', 'fc6', 'fc7'],
+        rules: [
+          '<strong>Read-Only Public Boundary:</strong> Route <code>/</code> hanya menjalankan query baca; tidak menampilkan data pribadi user maupun tombol tukar poin.',
+          '<strong>Null-Safe Aggregation:</strong> Fallback ke <code>0 kg</code> apabila belum ada setoran <code>Diverifikasi</code> atau produksi kompos; tampilkan empty state bila katalog kosong.',
+          '<strong>Section Mitra Kami:</strong> Mengelompokkan daftar mitra offline menjadi <code>Pengumpulan</code>, <code>Budidaya</code>, <code>Benih</code>, dan <code>Lainnya</code> tanpa tautan login Mitra.',
+          '<strong>Pemisahan Satuan:</strong> Statistik Hero memakai <code>hasil_kompos (kg)</code>, sedangkan pratinjau katalog menampilkan <code>produk_budidaya.stok (pcs)</code>.'
+        ],
+        laravel: [
+          '<strong>Controller:</strong> <code>HomeController@index</code> pada route publik <code>GET /</code>.',
+          '<strong>Agregasi SQL Langsung:</strong> <code>SetoranLimbah::where(\'status\', \'Diverifikasi\')->sum(\'berat_asli\')</code> dan <code>ProduksiKompos::sum(\'hasil_kompos\')</code>.',
+          '<strong>Pratinjau Katalog:</strong> <code>ProdukBudidaya::select(...)->latest()->take(6)->get()</code>.',
+          '<strong>Data Mitra:</strong> <code>config(\'mitra.categories\', [...])</code> + opsi cache statistik dengan invalidasi di <code>FC 4</code> &amp; <code>FC 5</code>.'
+        ],
+        mermaid: `flowchart TD
+    N_START(["Mulai"])
+    IO_OPEN[/"Buka URL utama '/'"/]
+
+    P_STATS["Hitung Statistik Publik: SUM(berat_asli) WHERE status='Diverifikasi' & SUM(hasil_kompos)"]
+    DB_STATS[("DB: setoran_limbah & produksi_kompos")]
+
+    P_KATALOG["Ambil Pratinjau Katalog Budidaya Read-Only (stok pcs)"]
+    DB_KATALOG[("DB: produk_budidaya")]
+
+    P_MITRA["Muat Data 'Mitra Kami' dalam 4 Kategori Mandiri"]
+    CFG_MITRA[("config/mitra.php (Admin Terpusat)")]
+
+    IO_HERO[/"1. Tampilkan Hero Upstrink, Statistik Dampak & CTA (Mulai Setor / Daftar / Login / Katalog)"/]
+    IO_STEPS[/"2. Tampilkan Cara Kerja Ekonomi Sirkular (4 Langkah)"/]
+    IO_KATALOG[/"3. Tampilkan Pratinjau Katalog Budidaya (Read-Only, tanpa tombol beli/tukar poin)"/]
+    IO_MITRA[/"4. Tampilkan Section 'Mitra Kami': Pengumpulan, Budidaya, Benih, Lainnya (Offline tanpa login)"/]
+    IO_FOOTER[/"5. Tampilkan Footer & Informasi Kontak"/]
+
+    D_CTA{"Pengunjung klik tombol aksi (CTA)?"}
+    N_END(["Selesai"])
+
+    D_AUTH{"Sudah login (Auth::check)?"}
+    C_FC2(("FC 2: Auth & Login/Register"))
+
+    D_ROLE{"Cek role user?"}
+    P_TO_USER["Arahkan ke Area User (Setor Limbah / Katalog Poin)"]
+    C_USER(("FC 3 / FC 7"))
+
+    P_TO_ADMIN["Arahkan ke Dasbor Admin (Verifikasi / Kompos / Katalog)"]
+    C_ADMIN(("FC 4 / FC 5 / FC 6"))
+
+    N_START --> IO_OPEN
+    IO_OPEN --> P_STATS
+    P_STATS --> DB_STATS
+    DB_STATS --> P_KATALOG
+    P_KATALOG --> DB_KATALOG
+    DB_KATALOG --> P_MITRA
+    P_MITRA --> CFG_MITRA
+    CFG_MITRA --> IO_HERO
+
+    IO_HERO --> IO_STEPS
+    IO_STEPS --> IO_KATALOG
+    IO_KATALOG --> IO_MITRA
+    IO_MITRA --> IO_FOOTER
+    IO_FOOTER --> D_CTA
+
+    D_CTA -- "Tidak (hanya membaca)" --> N_END
+    D_CTA -- "Ya" --> D_AUTH
+
+    D_AUTH -- "Belum" --> C_FC2
+    D_AUTH -- "Sudah" --> D_ROLE
+
+    D_ROLE -- "role == 'user'" --> P_TO_USER
+    P_TO_USER --> C_USER
+
+    D_ROLE -- "role == 'admin'" --> P_TO_ADMIN
+    P_TO_ADMIN --> C_ADMIN`
+      },
+
+      fc2: {
+        code: 'FC 2',
+        title: 'Autentikasi, Otorisasi Role & Logout (Middleware)',
+        actor: 'Pengunjung, User, Admin, Middleware',
+        desc: 'Empat jalur penuh autentikasi dan otorisasi: Register (role=user, poin=0), Login & cek role, Middleware Guard (/user/* & /admin/* dengan blokir 403), serta Logout aman.',
+        incoming: ['fc1'],
+        outgoing: ['fc1', 'fc3', 'fc4', 'fc5', 'fc6', 'fc7'],
+        rules: [
+          '<strong>Validasi Register:</strong> <code>email</code> unik, password min 8 karakter + konfirmasi; server wajib memaksa <code>role = \'user\'</code> &amp; <code>poin = 0</code> (anti mass-assignment).',
+          '<strong>Rate Limiting Login:</strong> Terapkan <code>throttle:5,1</code> (maksimal 5 gagal/menit) dan pesan error generik agar email tidak ter-enumerasi.',
+          '<strong>Isolasi Role &amp; 403:</strong> Hanya ada role <code>\'user\'</code> &amp; <code>\'admin\'</code> (nol role <code>\'mitra\'</code>); akses lintas role ditolak <code>403 Forbidden</code>.',
+          '<strong>Keamanan Session:</strong> Wajib <code>session()->regenerate()</code> saat login, dan <code>Auth::logout()</code> + <code>invalidate()</code> + <code>regenerateToken()</code> via <code>POST /logout</code>.'
+        ],
+        laravel: [
+          '<strong>AuthController:</strong> Menangani <code>register</code>, <code>login</code>, dan <code>logout</code>.',
+          '<strong>RoleMiddleware:</strong> Mengecek <code>Auth::check()</code> dan <code>in_array($request->user()->role, $roles, true)</code> sebelum <code>abort(403)</code>.',
+          '<strong>Laravel 12 Middleware Alias:</strong> Daftarkan alias <code>\'role\'</code> di <code>bootstrap/app.php</code> (bukan <code>Kernel.php</code>).',
+          '<strong>Route Groups:</strong> Pisahkan group <code>guest</code>, <code>auth + role:user</code> (<code>FC 3</code>, <code>FC 7</code>), dan <code>auth + role:admin</code> (<code>FC 4</code>–<code>FC 7</code>).'
+        ],
+        mermaid: `flowchart TD
+    FC1_IN(("FC 1"))
+
+    subgraph SG_A["[A] Register Pengunjung"]
+        A_START(["Mulai: Akses /register"])
+        A_FORM[/"Input: nama, email, password, konfirmasi password"/]
+        A_VALID{"Validasi input & email belum terdaftar?"}
+        A_ERR[/"Tampilkan error validasi spesifik"/]
+        A_HASH["Proses: Hash::make(password), set role='user', poin=0"]
+        A_DB[("Insert ke DB: users")]
+        A_REDIR["Redirect ke /login + pesan sukses"]
+
+        A_START --> A_FORM
+        A_FORM --> A_VALID
+        A_VALID -- "Tidak" --> A_ERR
+        A_ERR --> A_FORM
+        A_VALID -- "Ya" --> A_HASH
+        A_HASH --> A_DB
+        A_DB --> A_REDIR
+    end
+
+    subgraph SG_B["[B] Login User & Admin"]
+        B_START(["Mulai: Akses /login"])
+        B_FORM[/"Input: email & password"/]
+        B_DB[("Query DB: users berdasarkan email")]
+        B_AUTH{"Kredensial cocok di users?"}
+        B_ERR[/"Tampilkan error: 'Email atau password salah'"/]
+        B_REGEN["Regenerasi session: session()->regenerate()"]
+        B_ROLE{"Cek role pengguna?"}
+        B_USER_GO["Arahkan ke Dashboard User (/user/dashboard)"]
+        B_ADMIN_GO["Arahkan ke Dasbor Admin (/admin/dashboard)"]
+        FC3_OUT(("FC 3"))
+        FC7_OUT(("FC 7"))
+        FC4_OUT(("FC 4"))
+        FC5_OUT(("FC 5"))
+        FC6_OUT(("FC 6"))
+
+        B_START --> B_FORM
+        B_FORM --> B_DB
+        B_DB --> B_AUTH
+        B_AUTH -- "Tidak" --> B_ERR
+        B_ERR --> B_FORM
+        B_AUTH -- "Ya" --> B_REGEN
+        B_REGEN --> B_ROLE
+        B_ROLE -- "role == 'user'" --> B_USER_GO
+        B_USER_GO --> FC3_OUT
+        B_USER_GO --> FC7_OUT
+        B_ROLE -- "role == 'admin'" --> B_ADMIN_GO
+        B_ADMIN_GO --> FC4_OUT
+        B_ADMIN_GO --> FC5_OUT
+        B_ADMIN_GO --> FC6_OUT
+        B_ADMIN_GO --> FC7_OUT
+    end
+
+    subgraph SG_C["[C] Middleware Guard (Request ke /user/* atau /admin/*)"]
+        C_START(["Mulai: Request masuk ke /user/* atau /admin/*"])
+        C_CHK{"Sudah login (Auth::check)?"}
+        C_GUEST_REDIR["Redirect ke /login (jalur B)"]
+        C_ADM_CHK{"Akses /admin/* tapi role != 'admin'?"}
+        C_USR_CHK{"Akses /user/* tapi role != 'user'?"}
+        C_403[/"Tampilkan 403 Forbidden (tolak akses)"/]
+        C_ALLOW["Izinkan masuk ke route tujuan"]
+        C_END_DENY(["Selesai"])
+        C_END_OK(["Selesai"])
+
+        C_START --> C_CHK
+        C_CHK -- "Belum" --> C_GUEST_REDIR
+        C_CHK -- "Sudah" --> C_ADM_CHK
+        C_ADM_CHK -- "Ya" --> C_403
+        C_ADM_CHK -- "Tidak" --> C_USR_CHK
+        C_USR_CHK -- "Ya" --> C_403
+        C_USR_CHK -- "Tidak" --> C_ALLOW
+        C_403 --> C_END_DENY
+        C_ALLOW --> C_END_OK
+    end
+
+    subgraph SG_D["[D] Logout"]
+        D_START(["Mulai: Klik Logout (POST /logout)"])
+        D_OUT["Proses: Auth::logout() & session()->invalidate()"]
+        D_CSRF["Regenerasi CSRF: session()->regenerateToken()"]
+        D_REDIR["Redirect ke Landing Page '/'"]
+        FC1_OUT(("FC 1"))
+
+        D_START --> D_OUT
+        D_OUT --> D_CSRF
+        D_CSRF --> D_REDIR
+        D_REDIR --> FC1_OUT
+    end
+
+    FC1_IN --> A_START
+    FC1_IN --> B_START
+    A_REDIR --> B_FORM
+    C_GUEST_REDIR --> B_FORM`
+      },
+
+      fc3: {
+        code: 'FC 3',
+        title: 'Setor Limbah & File Upload (Sisi User)',
+        actor: 'User (role = user)',
+        desc: 'Pengajuan setoran sampah organik dengan upload foto JPG/PNG ≤ 2 MB, pemilihan drop point dari mitra kategori Pengumpulan, serta pengelolaan riwayat dan pembatalan aman saat status masih Menunggu.',
+        incoming: ['fc2'],
+        outgoing: ['fc4'],
+        rules: [
+          '<strong>Validasi Upload:</strong> Foto wajib format <code>JPG/JPEG/PNG</code> ukuran <code>≤ 2 MB (2048 KB)</code>, disimpan ke <code>storage/app/public/setoran</code>.',
+          '<strong>Drop Point Offline:</strong> Pilihan <code>drop_point</code> divalidasi dengan <code>Rule::in(...)</code> dari daftar mitra kategori <code>Pengumpulan</code>.',
+          '<strong>Status Awal Setoran:</strong> Otomatis diset <code>status = \'Menunggu\'</code>, <code>berat_asli = null</code>, <code>poin_didapat = 0</code> (poin baru dihitung di <code>FC 4</code>).',
+          '<strong>Batal &amp; Anti-IDOR:</strong> Pembatalan hanya sah bila <code>user_id === Auth::id()</code> dan <code>status === \'Menunggu\'</code>; hapus row DB secara atomik sebelum menghapus foto di storage.'
+        ],
+        laravel: [
+          '<strong>SetoranController:</strong> <code>index()</code>, <code>store(StoreSetoranRequest)</code>, dan <code>destroy(SetoranLimbah)</code>.',
+          '<strong>Orphan Cleanup:</strong> Bungkus <code>SetoranLimbah::create(...)</code> dengan <code>try/catch</code> untuk menghapus file jika insert DB gagal.',
+          '<strong>Atomic Cancel:</strong> Gunakan <code>DB::transaction()</code> + <code>lockForUpdate()</code> pada <code>destroy()</code> agar tidak bentrok dengan verifikasi Admin di <code>FC 4</code>.',
+          '<strong>Storage Symlink:</strong> Jalankan <code>php artisan storage:link</code> agar foto dapat dirender via <code>asset(\'storage/\' . $setoran->foto_bukti)</code>.'
+        ],
+        mermaid: `flowchart TD
+    N_START(["Mulai"]) --> CONN_FC2(("Dari FC 2: User Login"))
+    CONN_FC2 --> P_OPEN_MENU["User buka menu 'Setor Limbah'"]
+    P_OPEN_MENU --> D_ACTIVITY{"Pilih aktivitas?"}
+
+    D_ACTIVITY -->|"Buat Setoran Baru"| IO_FORM[/"Input jenis_sampah, berat_perkiraan (kg), pilih drop_point (mitra kategori Pengumpulan), upload foto_bukti"/]
+    IO_FORM --> D_VALID{"Validasi: semua field wajib terisi, berat_perkiraan > 0, foto JPG/PNG dan ukuran <= 2 MB?"}
+    D_VALID -->|"Tidak"| IO_ERR_VAL[/"Tampilkan pesan error validasi spesifik"/]
+    IO_ERR_VAL --> IO_FORM
+
+    D_VALID -->|"Ya"| P_SAVE_FILE["Simpan foto ke storage/app/public/setoran (nama unik)"]
+    P_SAVE_FILE --> ST_SETORAN[("Storage: storage/app/public/setoran")]
+    ST_SETORAN --> DB_INSERT[("Insert ke DB setoran_limbah: user_id, jenis_sampah, berat_perkiraan, drop_point, foto_bukti, status='Menunggu', berat_asli=null, poin_didapat=0")]
+    DB_INSERT --> IO_SUCCESS[/"Tampilkan notifikasi 'Setoran berhasil diajukan'"/]
+    IO_SUCCESS --> CONN_FC4(("Lanjut ke antrean Admin di FC 4"))
+
+    D_ACTIVITY -->|"Lihat & Kelola Riwayat Setoran"| P_QUERY["Query setoran_limbah WHERE user_id = Auth::id()"]
+    P_QUERY --> DB_READ[("DB: setoran_limbah")]
+    DB_READ --> IO_LIST[/"Tampilkan daftar riwayat & status (Menunggu / Diverifikasi / Ditolak) + catatan jika ditolak"/]
+    IO_LIST --> D_CANCEL{"User klik tombol 'Batalkan' pada salah satu setoran?"}
+
+    D_CANCEL -->|"Tidak"| N_END(["Selesai"])
+    D_CANCEL -->|"Ya"| D_OWNER{"Verifikasi kepemilikan user_id & status == 'Menunggu'?"}
+    D_OWNER -->|"Tidak (sudah Diverifikasi/Ditolak atau bukan milik user)"| IO_DENIED[/"Tolak aksi: setoran sudah diproses admin / tidak sah"/]
+    IO_DENIED --> N_END
+
+    D_OWNER -->|"Ya"| P_TX_DEL["DB Transaction: lockForUpdate & pastikan status == 'Menunggu'"]
+    P_TX_DEL --> DB_DELETE[("Delete baris dari DB: setoran_limbah")]
+    DB_DELETE --> P_DEL_FILE["Hapus file foto_bukti dari storage/app/public/setoran"]
+    P_DEL_FILE --> ST_DEL[("Storage: hapus file foto_bukti")]
+    ST_DEL --> IO_CANCELLED[/"Tampilkan pesan 'Setoran berhasil dibatalkan'"/]
+    IO_CANCELLED --> N_END`
+      },
+
+      fc4: {
+        code: 'FC 4',
+        title: 'Verifikasi Setoran & Penambahan Poin (Swimlane: Admin ↔ Sistem)',
+        actor: 'Admin (role = admin) ↔ Sistem',
+        desc: 'Swimlane 2 kolom: Admin meninjau foto bukti dan menimbang fisik sampah dari antrean Menunggu (termasuk konteks mitra Pengumpulan), lalu Sistem memproses Penolakan atau Persetujuan atomik (1 kg = 10 poin).',
+        incoming: ['fc2', 'fc3'],
+        outgoing: ['fc5'],
+        rules: [
+          '<strong>Aturan Poin Baku:</strong> <code>poin_didapat = berat_asli × 10</code> (<code>1 kg = 10 poin</code>); nilai <code>berat_perkiraan</code> tidak pernah dipakai untuk poin.',
+          '<strong>Pembulatan Presisi:</strong> Gunakan <code>round($beratAsli * 10, 0, PHP_ROUND_HALF_UP)</code> untuk menghindari artefak floating-point.',
+          '<strong>Anti Double-Verification:</strong> Gunakan <code>DB::transaction</code> + <code>lockForUpdate()</code> dan validasi ulang <code>status === \'Menunggu\'</code>.',
+          '<strong>Live Update Sampah Siap Olah:</strong> Hanya menambah <code>Sampah Siap Olah (kg)</code>; tidak menambah stok kompos curah maupun stok katalog.'
+        ],
+        laravel: [
+          '<strong>AdminSetoranController:</strong> Pisahkan method <code>index()</code>, <code>approve(Request, SetoranLimbah)</code>, dan <code>reject(Request, SetoranLimbah)</code>.',
+          '<strong>Validasi Approve:</strong> <code>[\'berat_asli\' => [\'required\', \'numeric\', \'gt:0\', \'max:999999.99\']]</code>.',
+          '<strong>Validasi Reject:</strong> <code>[\'catatan\' => [\'nullable\', \'string\', \'max:500\']]</code>; menjaga <code>berat_asli = NULL</code> dan <code>poin_didapat = 0</code>.',
+          '<strong>Transaksi Atomik:</strong> Update <code>setoran_limbah</code> dan <code>User::whereKey(...)->increment(\'poin\', $poinDidapat)</code> dalam satu <code>DB::transaction</code>.'
+        ],
+        mermaid: `flowchart TB
+    C_IN2(("FC 2: Auth Admin"))
+    C_IN3(("FC 3: Setoran 'Menunggu'"))
+
+    subgraph ADMIN ["Kolom Kiri: Admin"]
+        direction TB
+        N_START(["Mulai: Masuk Panel Admin"])
+        A_OPEN["Buka Menu 'Manajemen Setoran'"]
+        A_INSPECT["Periksa 'foto_bukti' & Timbang Fisik Limbah"]
+        D_VALID{"Setoran valid & sesuai fisik?"}
+        A_INPUT_CAT[/"Input 'catatan' alasan penolakan (opsional)"/]
+        A_INPUT_BERAT[/"Input 'berat_asli' (kg)"/]
+        A_NOTIF[/"Terima notifikasi sukses & pantau metrik terbaru"/]
+    end
+
+    subgraph SISTEM ["Kolom Kanan: Sistem"]
+        direction TB
+        S_QUERY[("DB: Query setoran_limbah WHERE status='Menunggu'")]
+        S_SHOW[/"Tampilkan antrean setoran beserta 'drop_point' mitra Pengumpulan"/]
+
+        S_DB_REJECT[("DB: setoran_limbah SET status='Ditolak', catatan, berat_asli=NULL, poin_didapat=0")]
+        S_NO_POIN["'users.poin' tetap tidak berubah"]
+        S_HIST_USER[/"User melihat status 'Ditolak' & 'catatan' di riwayat"/]
+        N_END_REJECT(["Selesai"])
+
+        D_CHECK_REQ{"'berat_asli' > 0 AND status masih 'Menunggu'?"}
+        S_ERR_VAL[/"Tampilkan error validasi input / status antrean"/]
+        S_TX_START["Mulai DB::transaction + lockForUpdate() baris setoran"]
+        S_CALC["Hitung 'poin_didapat = berat_asli x 10' (1 kg = 10 poin)"]
+        S_DB_SETOR[("DB: setoran_limbah SET berat_asli, poin_didapat, status='Diverifikasi'")]
+        S_DB_USERS[("DB: users SET poin = poin + poin_didapat")]
+        D_COMMIT{"Commit DB::transaction berhasil?"}
+        S_ROLLBACK["Rollback otomatis: batalkan perubahan setoran & poin"]
+        S_ERR_SYS[/"Tampilkan pesan gagal sistem ke Admin"/]
+        S_METRIC["Update live metrik 'Sampah Siap Olah (kg)'"]
+        S_NOTIF[/"Kirim notifikasi verifikasi berhasil"/]
+    end
+
+    C_IN2 --> N_START
+    C_IN3 --> N_START
+    N_START --> A_OPEN
+    A_OPEN --> S_QUERY
+    S_QUERY --> S_SHOW
+    S_SHOW --> A_INSPECT
+    A_INSPECT --> D_VALID
+
+    D_VALID -- "Tidak (Tolak)" --> A_INPUT_CAT
+    A_INPUT_CAT --> S_DB_REJECT
+    S_DB_REJECT --> S_NO_POIN
+    S_NO_POIN --> S_HIST_USER
+    S_HIST_USER --> N_END_REJECT
+
+    D_VALID -- "Ya (Setujui)" --> A_INPUT_BERAT
+    A_INPUT_BERAT --> D_CHECK_REQ
+    D_CHECK_REQ -- "Tidak" --> S_ERR_VAL
+    S_ERR_VAL --> A_INPUT_BERAT
+
+    D_CHECK_REQ -- "Ya" --> S_TX_START
+    S_TX_START --> S_CALC
+    S_CALC --> S_DB_SETOR
+    S_DB_SETOR --> S_DB_USERS
+    S_DB_USERS --> D_COMMIT
+
+    D_COMMIT -- "Tidak (Gagal)" --> S_ROLLBACK
+    S_ROLLBACK --> S_ERR_SYS
+    S_ERR_SYS --> A_INPUT_BERAT
+
+    D_COMMIT -- "Ya (Sukses)" --> S_METRIC
+    S_METRIC --> S_NOTIF
+    S_NOTIF --> A_NOTIF
+    A_NOTIF --> C_OUT5(("Lanjut ke FC 5: Produksi Kompos"))`
+      },
+
+      fc5: {
+        code: 'FC 5',
+        title: 'Produksi Kompos & Gudang Bahan Baku Curah (Sisi Admin)',
+        actor: 'Admin (role = admin)',
+        desc: 'Menghitung live Sampah Siap Olah (kg) dan Stok Kompos Curah / Gudang Bahan Baku (kg), mencatat batch produksi kompos, serta memisahkan cabang alokasi Kemas ke Katalog (pcs) vs Pakai Internal (kebun/mitra Budidaya & Benih).',
+        incoming: ['fc2', 'fc4'],
+        outgoing: ['fc6', 'fc7'],
+        rules: [
+          '<strong>Fix Bug Stok Kompos:</strong> <code>hasil_kompos (kg)</code> menambah <code>Stok Kompos Curah / Gudang Bahan Baku (kg)</code> dan <strong>dilarang keras</strong> langsung menambah <code>produk_budidaya.stok (pcs)</code>.',
+          '<strong>Validasi Produksi:</strong> <code>0 &lt; berat_sampah_diolah ≤ Sampah Siap Olah</code> dan <code>0 &lt; hasil_kompos ≤ berat_sampah_diolah</code>.',
+          '<strong>Alokasi Kemas Katalog:</strong> Wajib bilangan bulat positif (1 kg = 1 pcs) dengan <code>jenis_aktivitas = \'kemas_katalog\'</code> → memotong curah <code>kg</code> &amp; menambah <code>produk_budidaya.stok (pcs)</code>.',
+          '<strong>Alokasi Pakai Internal:</strong> Mencatat pemakaian campuran Media Tanam Organik atau pemupukan kebun (koordinasi offline mitra <code>Budidaya</code> / <code>Benih</code>) tanpa mengubah stok katalog otomatis.'
+        ],
+        laravel: [
+          '<strong>ProduksiKomposController:</strong> Endpoint <code>index</code>, <code>storeProduksi</code>, <code>storeAlokasi</code>, dan <code>chartData</code> (JSON Chart.js).',
+          '<strong>Ledger Ringan 5 Tabel:</strong> Tabel <code>produksi_kompos</code> memakai kolom <code>jenis_aktivitas</code> (<code>produksi</code>, <code>kemas_katalog</code>, <code>pakai_internal</code>), <code>kompos_keluar_kg</code>, dan <code>produk_id</code>.',
+          '<strong>Transaksi Alokasi:</strong> Cek ulang saldo <code>Stok Kompos Curah</code> + <code>lockForUpdate()</code> pada target <code>ProdukBudidaya</code> sebelum <code>increment(\'stok\', $qtyKemas)</code>.',
+          '<strong>Metrik Dasbor:</strong> <code>Total Kompos Dihasilkan = SUM(hasil_kompos)</code> tidak berkurang oleh alokasi keluar.'
+        ],
+        mermaid: `flowchart TD
+    N_START(["Mulai"]) --> C_FROM_FC(("Dari FC 4 / FC 2"))
+    C_FROM_FC --> P_OPEN["Admin buka menu 'Produksi Kompos'"]
+    P_OPEN --> DB_READ[("DB: setoran_limbah & produksi_kompos")]
+    DB_READ --> P_CALC["Hitung Live Metrik: Sampah Siap Olah (kg) = SUM(berat_asli WHERE status='Diverifikasi') - SUM(berat_sampah_diolah) | Stok Kompos Curah (kg) = SUM(hasil_kompos) - SUM(kompos_keluar_kg)"]
+    P_CALC --> IO_SHOW[/"Tampilkan Sampah Siap Olah (kg), Stok Kompos Curah / Gudang Bahan Baku (kg), & riwayat batch"/]
+    IO_SHOW --> D_ACT{"Pilih aktivitas Admin?"}
+
+    D_ACT -->|"Jalur A: Catat Batch Produksi Kompos"| IO_IN_A[/"Input: berat_sampah_diolah (kg), hasil_kompos (kg), tanggal_olah, catatan"/]
+    IO_IN_A --> D_VAL_A{"Validasi: 0 < berat_sampah_diolah <= Sampah Siap Olah AND 0 < hasil_kompos <= berat_sampah_diolah?"}
+    D_VAL_A -->|"Tidak"| IO_ERR_A[/"Tampilkan error validasi stok sampah tidak cukup / nilai tidak valid"/]
+    IO_ERR_A --> IO_IN_A
+    D_VAL_A -->|"Ya"| P_TX_A["DB Transaction: Kunci data & catat batch produksi kompos curah"]
+    P_TX_A --> DB_INS_A[("DB: INSERT produksi_kompos (jenis_aktivitas='produksi', berat_sampah_diolah, hasil_kompos, kompos_keluar_kg=0, tanggal_olah, catatan)")]
+    DB_INS_A --> P_COMMIT_A["Commit: Tambah Stok Kompos Curah / Gudang Bahan Baku (kg) & kurangi Sampah Siap Olah (kg); produk_budidaya.stok TIDAK berubah"]
+    P_COMMIT_A --> P_DASH
+
+    D_ACT -->|"Jalur B: Distribusi / Alokasi Gudang Bahan Baku"| IO_IN_B[/"Pilih jenis alokasi & input jumlah_alokasi_kg + catatan"/]
+    IO_IN_B --> D_VAL_B{"Validasi: 0 < jumlah_alokasi_kg <= Stok Kompos Curah (kg)?"}
+    D_VAL_B -->|"Tidak"| IO_ERR_B[/"Tampilkan error: Stok Kompos Curah di Gudang Bahan Baku tidak mencukupi"/]
+    IO_ERR_B --> IO_IN_B
+    D_VAL_B -->|"Ya"| D_TUJUAN{"Tujuan Alokasi?"}
+
+    D_TUJUAN -->|"(a) Kemas ke Katalog (Pupuk Kompos Padat 1 kg)"| D_VAL_INT{"Validasi: jumlah_alokasi_kg bilangan bulat positif / kelipatan 1 kg?"}
+    D_VAL_INT -->|"Tidak"| IO_ERR_INT[/"Tampilkan error: Jumlah kemasan katalog harus bilangan bulat (1 kg = 1 pcs)"/]
+    IO_ERR_INT --> IO_IN_B
+    D_VAL_INT -->|"Ya"| P_TX_B1["DB Transaction: Konversi qty_kemas = int(jumlah_alokasi_kg) & alokasikan ke katalog"]
+    P_TX_B1 --> DB_INS_B1[("DB: INSERT produksi_kompos (jenis_aktivitas='kemas_katalog', kompos_keluar_kg=jumlah_alokasi_kg, produk_id, catatan)")]
+    DB_INS_B1 --> DB_UPD_PROD[("DB: UPDATE produk_budidaya SET stok = stok + qty_kemas (pcs)")]
+    DB_UPD_PROD --> P_COMMIT_B1["Commit: Kurangi Stok Kompos Curah (kg) & tambah stok katalog (pcs)"]
+    P_COMMIT_B1 --> C_TO_FC67(("Terlihat di FC 6 & FC 7"))
+    C_TO_FC67 --> P_DASH
+
+    D_TUJUAN -->|"(b) Pakai Internal (Media Tanam / Kebun)"| IO_IN_B2[/"Catat pemakaian internal (campuran Media Tanam Organik / pemupukan kebun bibit & sayur bersama mitra offline Budidaya/Benih)"/]
+    IO_IN_B2 --> P_TX_B2["DB Transaction: Catat pengeluaran kompos curah untuk operasional internal"]
+    P_TX_B2 --> DB_INS_B2[("DB: INSERT produksi_kompos (jenis_aktivitas='pakai_internal', kompos_keluar_kg=jumlah_alokasi_kg, produk_id=NULL, catatan)")]
+    DB_INS_B2 --> P_COMMIT_B2["Commit: Kurangi Stok Kompos Curah (kg); produk_budidaya.stok tidak berubah otomatis"]
+    P_COMMIT_B2 --> P_DASH
+
+    P_DASH["Perbarui metrik Dasbor Admin (Total Kompos Dihasilkan = SUM(hasil_kompos), Sampah Siap Olah, Stok Kompos Curah) & data grafik Chart.js"] --> N_END(["Selesai"])`
+      },
+
+      fc6: {
+        code: 'FC 6',
+        title: 'Manajemen Katalog Produk Budidaya (CRUD Admin + File Upload)',
+        actor: 'Admin (role = admin)',
+        desc: 'CRUD penuh produk katalog (Create, Update, Delete) dengan validasi foto JPG/PNG ≤ 2 MB, penghapusan aman foto lama, proteksi hapus jika ada transaksi Diproses, dan atribusi mitra offline terpusat.',
+        incoming: ['fc2', 'fc5'],
+        outgoing: ['fc1', 'fc7'],
+        rules: [
+          '<strong>Validasi Create &amp; Update:</strong> <code>harga_poin > 0</code>, <code>stok ≥ 0</code> (satuan <code>pcs</code>), foto <code>JPG/PNG ≤ 2 MB</code> ke <code>storage/app/public/produk</code>.',
+          '<strong>Urutan Aman Ganti Foto:</strong> Simpan foto baru dan commit <code>UPDATE</code> DB lebih dulu sebelum menghapus file foto lama di storage (mencegah hilang foto jika DB gagal).',
+          '<strong>Proteksi Delete:</strong> Tolak hapus jika masih ada <code>transaksi</code> dengan <code>status = \'Diproses\'</code>; pertimbangkan <code>SoftDeletes</code> jika sudah ada histori <code>Selesai</code>/<code>Dibatalkan</code>.',
+          '<strong>Atribusi Mitra &amp; Sumber Kompos:</strong> <code>kategori_mitra</code> hanya menerima <code>Pengumpulan|Budidaya|Benih|Lainnya</code> (atau <code>NULL</code> untuk produk internal Upstrink); stok kompos kemasan berasal dari <code>FC 5</code>.'
+        ],
+        laravel: [
+          '<strong>AdminProdukController:</strong> Resource controller (<code>index</code>, <code>create</code>, <code>store</code>, <code>edit</code>, <code>update</code>, <code>destroy</code>).',
+          '<strong>Form Requests:</strong> <code>StoreProdukRequest</code> (foto wajib) &amp; <code>UpdateProdukRequest</code> (foto nullable) dengan <code>kategori_mitra: nullable|in:Pengumpulan,Budidaya,Benih,Lainnya</code>.',
+          '<strong>Storage Operations:</strong> <code>$request->file(\'foto_produk\')->store(\'produk\', \'public\')</code> dan <code>Storage::disk(\'public\')->delete(...)</code>.',
+          '<strong>Guard Transaksi:</strong> <code>Transaksi::where(\'produk_id\', $produk->id)->where(\'status\', \'Diproses\')->exists()</code>.'
+        ],
+        mermaid: `flowchart TD
+    N_START(["Mulai"]) --> P_MENU["Admin buka menu 'Katalog Budidaya'"]
+    C_IN_FC2(("FC 2")) --> P_MENU
+    C_IN_FC5(("FC 5")) --> P_INFO_FC5["Info: Stok 'Pupuk Kompos Padat (1 kg)' berasal dari alokasi 'kemas_katalog' FC 5 (satuan pcs, bukan curah kg)"]
+    P_INFO_FC5 --> P_MENU
+
+    P_MENU --> DB_READ_PROD[("Baca DB: produk_budidaya")]
+    DB_READ_PROD --> IO_LIST[/"Tampilkan daftar produk: nama, kategori, sumber & kategori mitra offline, harga_poin, stok pcs, foto"/]
+    IO_LIST --> D_AKSI{"Pilih aksi CRUD?"}
+
+    D_AKSI -->|"Tambah Produk (Create)"| IO_CREATE_FORM[/"Isi nama_produk, kategori, deskripsi, harga_poin, stok pcs, pilih sumber_mitra & kategori_mitra (Budidaya/Benih/Lainnya, atau kosong jika internal Upstrink), upload foto_produk"/]
+    IO_CREATE_FORM --> P_NOTE_KOMPOS["Catatan: Stok 'Pupuk Kompos Padat (1 kg)' wajib berasal dari alokasi pengemasan FC 5, bukan input langsung kompos curah"]
+    P_NOTE_KOMPOS --> D_VAL_CREATE{"Validasi: field wajib terisi, harga_poin > 0, stok >= 0, foto JPG/PNG <= 2 MB?"}
+    D_VAL_CREATE -->|"Tidak"| IO_ERR_CREATE[/"Tampilkan pesan error validasi"/]
+    IO_ERR_CREATE --> IO_CREATE_FORM
+    D_VAL_CREATE -->|"Ya"| ST_SAVE_CREATE[("Simpan foto ke Storage: storage/app/public/produk")]
+    ST_SAVE_CREATE --> DB_INSERT_PROD[("Insert ke DB: produk_budidaya")]
+    DB_INSERT_PROD --> IO_SUKSES_C[/"Tampilkan pesan sukses tambah produk"/]
+    IO_SUKSES_C --> N_END_C(["Selesai"])
+
+    D_AKSI -->|"Edit Produk (Update)"| IO_EDIT_FORM[/"Ubah data produk, harga_poin, stok pcs, sumber & kategori mitra offline (+ foto_produk baru opsional)"/]
+    IO_EDIT_FORM --> D_VAL_EDIT{"Validasi: input valid (harga_poin > 0, stok >= 0, jika ada foto baru: JPG/PNG <= 2 MB)?"}
+    D_VAL_EDIT -->|"Tidak"| IO_ERR_EDIT[/"Tampilkan pesan error validasi"/]
+    IO_ERR_EDIT --> IO_EDIT_FORM
+    D_VAL_EDIT -->|"Ya"| D_ADA_FOTO{"Ada upload foto baru?"}
+    D_ADA_FOTO -->|"Tidak"| P_KEEP_FOTO["Pertahankan path foto_produk lama"]
+    P_KEEP_FOTO --> DB_UPDATE_PROD[("Update baris di DB: produk_budidaya")]
+    DB_UPDATE_PROD --> IO_SUKSES_U[/"Tampilkan pesan sukses perbarui produk"/]
+    D_ADA_FOTO -->|"Ya"| ST_SAVE_NEW[("Simpan foto baru ke Storage: storage/app/public/produk")]
+    ST_SAVE_NEW --> DB_UPDATE_PROD_NEW[("Update baris di DB: produk_budidaya (path foto baru)")]
+    DB_UPDATE_PROD_NEW --> ST_DEL_OLD[("Hapus foto lama di Storage: storage/app/public/produk")]
+    ST_DEL_OLD --> IO_SUKSES_U
+    IO_SUKSES_U --> N_END_U(["Selesai"])
+
+    D_AKSI -->|"Hapus Produk (Delete)"| DB_CEK_TRX[("Baca DB: transaksi berdasarkan produk_id")]
+    DB_CEK_TRX --> D_TRX_PROSES{"Masih ada transaksi status='Diproses' untuk produk_id ini?"}
+    D_TRX_PROSES -->|"Ya"| IO_TOLAK_DEL[/"Tolak hapus: selesaikan atau batalkan pesanan aktif ('Diproses') terlebih dahulu"/]
+    IO_TOLAK_DEL --> N_END_D1(["Selesai"])
+    D_TRX_PROSES -->|"Tidak"| IO_KONFIRM_DEL[/"Tampilkan konfirmasi hapus produk"/]
+    IO_KONFIRM_DEL --> D_KONFIRM_DEL{"Admin konfirmasi Ya?"}
+    D_KONFIRM_DEL -->|"Tidak"| N_END_D2(["Selesai"])
+    D_KONFIRM_DEL -->|"Ya"| ST_DEL_FOTO[("Hapus file foto_produk di Storage: storage/app/public/produk")]
+    ST_DEL_FOTO --> DB_DELETE_PROD[("Delete baris di DB: produk_budidaya")]
+    DB_DELETE_PROD --> IO_SUKSES_D[/"Tampilkan pesan sukses hapus produk"/]
+    IO_SUKSES_D --> N_END_D3(["Selesai"])
+
+    DB_INSERT_PROD -.->|"Katalog tampil di publik"| C_OUT_FC1(("FC 1"))
+    DB_UPDATE_PROD -.->|"Katalog tampil di publik"| C_OUT_FC1
+    DB_UPDATE_PROD_NEW -.->|"Katalog tampil di publik"| C_OUT_FC1
+    DB_DELETE_PROD -.->|"Katalog tampil di publik"| C_OUT_FC1
+
+    DB_INSERT_PROD -.->|"Produk siap ditukar poin"| C_OUT_FC7(("FC 7"))
+    DB_UPDATE_PROD -.->|"Stok & harga poin terbarui"| C_OUT_FC7
+    DB_UPDATE_PROD_NEW -.->|"Stok & harga poin terbarui"| C_OUT_FC7
+    DB_DELETE_PROD -.->|"Produk dihapus dari penukaran"| C_OUT_FC7`
+      },
+
+      fc7: {
+        code: 'FC 7',
+        title: 'Katalog, Tukar Poin & Penyelesaian Pesanan (Swimlane: User ↔ Sistem ↔ Admin)',
+        actor: 'User ↔ Sistem ↔ Admin',
+        desc: 'Swimlane 3 kolom: User menukar saldo poin dengan produk katalog (pcs), Sistem memvalidasi dan mengeksekusi DB Transaction (Diproses), lalu Admin menyelesaikan (Selesai) atau membatalkan dengan refund atomik (Dibatalkan).',
+        incoming: ['fc2', 'fc6'],
+        outgoing: ['fc1'],
+        rules: [
+          '<strong>Anti Price Tampering:</strong> Server selalu menghitung <code>total_poin = produk_budidaya.harga_poin * qty</code> dari database.',
+          '<strong>Proteksi Race Condition:</strong> Gunakan <code>DB::transaction()</code> + <code>lockForUpdate()</code> pada baris <code>users</code> dan <code>produk_budidaya</code> sebelum memotong poin &amp; stok.',
+          '<strong>Guard Double-Complete / Double-Cancel:</strong> Aksi Admin wajib mengunci baris <code>transaksi</code> dan memverifikasi <code>status === \'Diproses\'</code>.',
+          '<strong>Refund Atomik:</strong> Status <code>Dibatalkan</code> mengembalikan <code>users.poin += total_poin</code> dan <code>produk_budidaya.stok += qty</code> (<code>pcs</code>), bukan ke Gudang Bahan Baku (<code>kg</code>).'
+        ],
+        laravel: [
+          '<strong>TukarPoinController (User):</strong> <code>index()</code>, <code>store(Request)</code> (<code>qty >= 1</code>), dan <code>riwayat()</code>.',
+          '<strong>AdminTransaksiController (Admin):</strong> <code>index()</code>, <code>selesaikan(Transaksi)</code>, dan <code>batalkan(Transaksi)</code>.',
+          '<strong>Eloquent Relations:</strong> <code>User::hasMany(Transaksi)</code>, <code>ProdukBudidaya::hasMany(Transaksi)</code>, dan relasi invers <code>Transaksi::belongsTo</code>.',
+          '<strong>Rollback Guarantee:</strong> Pengecualian apa pun di dalam <code>DB::transaction</code> membatalkan seluruh perubahan poin, stok, dan transaksi.'
+        ],
+        mermaid: `flowchart TB
+    subgraph USER ["Kolom Kiri: User"]
+        direction TB
+        C_FC2(("FC 2")) --> N_START(["Mulai"])
+        N_START --> P_OPEN_KAT["Buka menu 'Katalog Budidaya'"]
+        P_OPEN_KAT --> IO_VIEW_KAT[/"Lihat daftar produk, stok real-time (pcs), harga_poin, dan saldo users.poin saya"/]
+        DB_PROD_USERS[("DB: produk_budidaya & users")] --> IO_VIEW_KAT
+        C_FC6(("FC 6")) --> DB_PROD_USERS
+        IO_VIEW_KAT --> IO_PILIH_QTY[/"Pilih produk, tentukan jumlah (qty >= 1), klik 'Tukar Poin'"/]
+    end
+
+    subgraph SISTEM ["Kolom Tengah: Sistem"]
+        direction TB
+        P_HITUNG["Hitung total_poin = harga_poin × qty"]
+        D_VALID{"Validasi server: qty > 0 AND users.poin >= total_poin AND produk_budidaya.stok >= qty?"}
+        IO_ERR[/"Tampilkan error spesifik ('Poin tidak cukup' atau 'Stok tidak mencukupi')"/]
+        N_END_BATAL(["Selesai (Batal Tukar)"])
+
+        P_BEGIN_TX["Mulai DB Transaction (lockForUpdate pada users & produk_budidaya)"]
+        DB_DEC_POIN[("Kurangi saldo: users.poin -= total_poin")]
+        DB_DEC_STOK[("Kurangi stok: produk_budidaya.stok -= qty")]
+        DB_INS_TX[("Insert DB transaksi: user_id, produk_id, qty, total_poin, status='Diproses'")]
+        P_COMMIT_TX["Commit DB Transaction"]
+        IO_BUKTI_USER[/"Tampilkan bukti penukaran & status 'Diproses' di Riwayat Transaksi User"/]
+        C_FC1(("FC 1"))
+
+        P_HITUNG --> D_VALID
+        D_VALID -- "Tidak" --> IO_ERR
+        IO_ERR --> N_END_BATAL
+
+        D_VALID -- "Ya" --> P_BEGIN_TX
+        P_BEGIN_TX --> DB_DEC_POIN
+        DB_DEC_POIN --> DB_DEC_STOK
+        DB_DEC_STOK --> DB_INS_TX
+        DB_INS_TX --> P_COMMIT_TX
+        P_COMMIT_TX --> IO_BUKTI_USER
+        IO_BUKTI_USER -. "Kembali ke navigasi utama" .-> C_FC1
+    end
+
+    subgraph ADMIN ["Kolom Kanan: Admin"]
+        direction TB
+        P_ADM_OPEN["Buka menu 'Manajemen Pesanan'"]
+        IO_ADM_LIST[/"Lihat daftar transaksi berstatus 'Diproses'"/]
+        DB_TRANSAKSI[("DB: transaksi")]
+        D_AKSI{"Aksi Admin pada pesanan?"}
+
+        P_ADM_SELESAI["DB Transaction: lockForUpdate & cek status=='Diproses'"]
+        DB_ADM_SELESAI[("Update DB transaksi: status='Selesai'")]
+        IO_SELESAI_USER[/"Status berubah menjadi 'Selesai' di Riwayat Transaksi User"/]
+        N_END_SELESAI(["Selesai"])
+
+        P_ADM_BEGIN_TX["Mulai DB Transaction (lockForUpdate & cek status=='Diproses')"]
+        DB_ADM_CANCEL[("Update DB transaksi: status='Dibatalkan'")]
+        DB_ADM_REFUND[("Refund poin: users.poin += total_poin")]
+        DB_ADM_RESTOCK[("Kembalikan stok: produk_budidaya.stok += qty")]
+        P_ADM_COMMIT_TX["Commit DB Transaction"]
+        IO_BATAL_USER[/"Status berubah 'Dibatalkan' & saldo poin kembali ke akun User"/]
+        N_END_ADMIN_BATAL(["Selesai"])
+
+        P_ADM_OPEN --> DB_TRANSAKSI
+        DB_TRANSAKSI --> IO_ADM_LIST
+        IO_ADM_LIST --> D_AKSI
+
+        D_AKSI -- "Selesaikan (barang telah diambil/diterima user)" --> P_ADM_SELESAI
+        P_ADM_SELESAI --> DB_ADM_SELESAI
+        DB_ADM_SELESAI --> IO_SELESAI_USER
+        IO_SELESAI_USER --> N_END_SELESAI
+
+        D_AKSI -- "Batalkan (kendala operasional / stok fisik rusak)" --> P_ADM_BEGIN_TX
+        P_ADM_BEGIN_TX --> DB_ADM_CANCEL
+        DB_ADM_CANCEL --> DB_ADM_REFUND
+        DB_ADM_REFUND --> DB_ADM_RESTOCK
+        DB_ADM_RESTOCK --> P_ADM_COMMIT_TX
+        P_ADM_COMMIT_TX --> IO_BATAL_USER
+        IO_BATAL_USER --> N_END_ADMIN_BATAL
+    end
+
+    IO_PILIH_QTY --> P_HITUNG
+    IO_BUKTI_USER --> P_ADM_OPEN`
+      }
+    };
+
+    let currentTab = 'fc0';
+    let zoomMode = 'fit'; // 'fit' | 'scale'
+    let zoomScale = 1;
+    let renderCount = 0;
+
+    const fcView = document.getElementById('fc-view');
+    const qaView = document.getElementById('qa-view');
+    const stageEl = document.getElementById('diagram-stage');
+    const zoomReadout = document.getElementById('zoom-readout');
+    const sourceDrawer = document.getElementById('source-drawer');
+    const sourcePre = document.getElementById('mermaid-source-pre');
+
+    function applyZoom() {
+      if (zoomMode === 'fit') {
+        stageEl.classList.add('fit-mode');
+        stageEl.style.transform = '';
+        zoomReadout.textContent = 'Fit';
+      } else {
+        stageEl.classList.remove('fit-mode');
+        stageEl.style.transform = `scale(${zoomScale.toFixed(2)})`;
+        zoomReadout.textContent = `${Math.round(zoomScale * 100)}%`;
+      }
+    }
+
+    function renderConnectorChips(fc) {
+      const strip = document.getElementById('connector-strip');
+      const makeChips = (list) => {
+        if (!list.length) return '<span style="color:#64748b;">Titik Awal Master</span>';
+        return list
+          .map((key) => `<button class="conn-chip" data-jump="${key}">${FLOWCHARTS[key].code}</button>`)
+          .join('');
+      };
+
+      strip.innerHTML = `
+        <div class="conn-group">
+          <span class="conn-label">Koneksi Masuk:</span>
+          ${makeChips(fc.incoming)}
+        </div>
+        <div class="conn-group">
+          <span class="conn-label">Koneksi Keluar:</span>
+          ${makeChips(fc.outgoing)}
+        </div>
+      `;
+
+      strip.querySelectorAll('[data-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => selectTab(btn.dataset.jump));
+      });
+    }
+
+    async function renderFlowchart(key) {
+      const fc = FLOWCHARTS[key];
+      document.getElementById('fc-code').textContent = fc.code;
+      document.getElementById('fc-actor').textContent = fc.actor;
+      document.getElementById('fc-title').textContent = fc.title;
+      document.getElementById('fc-desc').textContent = fc.desc;
+      document.getElementById('fc-rules-list').innerHTML = fc.rules.map((r) => `<li>${r}</li>`).join('');
+      document.getElementById('fc-laravel-list').innerHTML = fc.laravel.map((l) => `<li>${l}</li>`).join('');
+      sourcePre.textContent = fc.mermaid;
+      renderConnectorChips(fc);
+
+      renderCount += 1;
+      const svgId = `mermaid-svg-${key}-${renderCount}`;
+      try {
+        const { svg } = await mermaid.render(svgId, fc.mermaid);
+        stageEl.innerHTML = svg;
+        applyZoom();
+      } catch (err) {
+        console.error('Mermaid render error on', key, err);
+        stageEl.innerHTML = `<div class="diagram-error">Gagal merender diagram ${fc.code}: ${err?.message || err}</div>`;
+      }
+    }
+
+    async function selectTab(key) {
+      currentTab = key;
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isActive = btn.dataset.tab === key;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      if (key === 'qa') {
+        fcView.style.display = 'none';
+        qaView.style.display = 'block';
+      } else {
+        qaView.style.display = 'none';
+        fcView.style.display = 'block';
+        await renderFlowchart(key);
+      }
+
+      if (window.location.hash !== `#${key}`) {
+        history.replaceState(null, '', `#${key}`);
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => selectTab(btn.dataset.tab));
+    });
+
+    document.getElementById('btn-zoom-in').addEventListener('click', () => {
+      if (zoomMode === 'fit') {
+        zoomMode = 'scale';
+        zoomScale = 1.0;
+      } else {
+        zoomScale = Math.min(2.4, zoomScale + 0.2);
+      }
+      applyZoom();
+    });
+
+    document.getElementById('btn-zoom-out').addEventListener('click', () => {
+      if (zoomMode === 'fit') {
+        zoomMode = 'scale';
+        zoomScale = 0.8;
+      } else {
+        zoomScale = Math.max(0.4, zoomScale - 0.2);
+      }
+      applyZoom();
+    });
+
+    document.getElementById('btn-zoom-100').addEventListener('click', () => {
+      zoomMode = 'scale';
+      zoomScale = 1.0;
+      applyZoom();
+    });
+
+    document.getElementById('btn-zoom-fit').addEventListener('click', () => {
+      zoomMode = 'fit';
+      applyZoom();
+    });
+
+    document.getElementById('btn-toggle-code').addEventListener('click', () => {
+      sourceDrawer.classList.toggle('open');
+    });
+
+    document.getElementById('btn-download-svg').addEventListener('click', () => {
+      const svgEl = stageEl.querySelector('svg');
+      if (!svgEl) return;
+      const serializer = new XMLSerializer();
+      const svgBlob = new Blob([serializer.serializeToString(svgEl)], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `upstrink-${currentTab}.svg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    const initialHash = window.location.hash.replace('#', '');
+    const initialTab = FLOWCHARTS[initialHash] || initialHash === 'qa' ? initialHash : 'fc0';
+    selectTab(initialTab);
+  </script>
+</body>
+</html>
