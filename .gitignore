@@ -1,0 +1,26 @@
+# OS & IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Laravel Environment & Dependencies (Nested app ./upstrink)
+.env
+.env.*
+!.env.example
+upstrink/.env
+upstrink/.env.*
+!upstrink/.env.example
+upstrink/vendor/
+upstrink/node_modules/
+upstrink/public/storage
+upstrink/public/hot
+upstrink/public/build/
+
+# Local SQLite & Uploaded Public Storage Files
+upstrink/database/*.sqlite*
+upstrink/storage/app/public/*
+!upstrink/storage/app/public/.gitignore
+upstrink/storage/logs/*.log
