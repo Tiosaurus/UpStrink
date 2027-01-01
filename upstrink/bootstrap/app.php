@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -11,7 +13,19 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
+        // Laravel 12 mendaftarkan alias middleware di bootstrap/app.php (bukan Kernel.php)
+        $middleware->alias([
+            'role' => RoleMiddleware::class,
+        ]);
+
+        // Arahkan pengguna yang sudah login apabila mengakses halaman guest (/login atau /register)
+        $middleware->redirectUsersTo(function (Request $request): string {
+            if ($request->user()?->isAdmin()) {
+                return route('admin.dashboard');
+            }
+
+            return route('user.dashboard');
+        });
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
